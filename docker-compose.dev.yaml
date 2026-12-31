@@ -1,3 +1,5 @@
+name: valorant-tips-api
+
 services:
   vavatips-api:
     container_name: vavatips-api

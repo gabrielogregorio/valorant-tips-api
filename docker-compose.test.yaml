@@ -1,3 +1,5 @@
+name: valorant-tips-api-test
+
 services:
   vavatips-api-test:
     container_name: vavatips-api-test
@@ -25,8 +27,6 @@ services:
     build:
       context: ./
       dockerfile: ./database/test/Dockerfile
-    ports:
-      - '27017:27017'
     volumes:
       - mongo_data_test:/data/db
     healthcheck:

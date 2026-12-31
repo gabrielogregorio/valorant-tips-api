@@ -33,17 +33,16 @@ build-db: start-setup
 
 build-test: start-setup
 	@docker compose -f ./docker-compose.test.yaml down --remove-orphans --volumes
-	@docker volume prune -f
 	@docker compose -f ./docker-compose.test.yaml build
 
 tests: start-setup
 	@make build-test
-	@docker compose -f ./docker-compose.test.yaml run vavatips-api-test pnpm test:watch
+	@docker compose -f ./docker-compose.test.yaml run --rm vavatips-api-test pnpm test:watch
 	@docker compose -f ./docker-compose.test.yaml rm -f -s -v vavatips-db-test vavatips-api-test
 
 test-only: start-setup
 	@make build-test
-	@docker compose -f ./docker-compose.test.yaml run vavatips-api-test pnpm test
+	@docker compose -f ./docker-compose.test.yaml run --rm vavatips-api-test pnpm test
 	@docker compose -f ./docker-compose.test.yaml rm -f -s -v vavatips-db-test vavatips-api-test
 
 bash:

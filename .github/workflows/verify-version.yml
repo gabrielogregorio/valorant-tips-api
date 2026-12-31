@@ -41,7 +41,7 @@ jobs:
       - name: check version update
         run: |
           if [ "$BASE_VERSION" = "$PR_VERSION" ]; then
-            echo "error: package.json version must be updated in the PR"
+            echo "error: package.json version must be updated in the PR" >&2
             exit 1
           else
             echo "package.json version updated successfully"
