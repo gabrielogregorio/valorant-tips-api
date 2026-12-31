@@ -1,7 +1,6 @@
-/* eslint-disable sonarjs/no-base-to-string */
 import { AppError } from '@/application/errors/AppError';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { PasswordHasherInterface } from '@/domain/contexts/services/PasswordHasherInterface';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { PasswordHasherInterface } from '@/domain/services/PasswordHasherInterface';
 import { UpdateUserUseCaseDtoInterface, UpdateUserUseCaseInterface } from './UpdateUserUseCaseInterface';
 
 export class UpdateUserUseCase implements UpdateUserUseCaseInterface {

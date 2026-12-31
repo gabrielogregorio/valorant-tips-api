@@ -1,5 +1,5 @@
-import { RepositoryInterface } from '@/domain/contexts/common/repository/customRepository.interface';
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
+import { RepositoryInterface } from '@/domain/common/repository/customRepository.interface';
+import { UserEntity } from '@/domain/contexts/user/entity/user';
 
 export interface UserRepositoryInterface extends RepositoryInterface<UserEntity> {
   save: (user: UserEntity) => Promise<UserEntity>;

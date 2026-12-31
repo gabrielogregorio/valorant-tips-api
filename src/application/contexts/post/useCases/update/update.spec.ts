@@ -1,10 +1,10 @@
-import { PostEntity } from '@/domain/contexts/contexts/post/entity/post';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
+import { PostEntity } from '@/domain/contexts/post/entity/post';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
 import { UpdatePostUseCase } from '.';
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
 
 const post = PostEntity.restore({
   id: '123',
@@ -22,50 +22,51 @@ const post = PostEntity.restore({
 });
 
 const mockRepository = (): PostRepositoryInterface => ({
-  update: jest.fn().mockImplementation((p) => Promise.resolve(p)),
-  save: jest.fn(),
-  findById: jest.fn().mockReturnValue(Promise.resolve(post)),
-  findAll: jest.fn(),
-  findAllByMapAndAgent: jest.fn(),
-  countAll: jest.fn(),
-  findMapsInPosts: jest.fn(),
-  findAgentsByMapInPosts: jest.fn(),
-  findMaps: jest.fn(),
-  findAgents: jest.fn(),
+  update: vi.fn().mockImplementation((p) => Promise.resolve(p)),
+  save: vi.fn(),
+  findById: vi.fn().mockReturnValue(Promise.resolve(post)),
+  findAll: vi.fn(),
+  findAllByMapAndAgent: vi.fn(),
+  countAll: vi.fn(),
+  findMapsInPosts: vi.fn(),
+  findAgentsByMapInPosts: vi.fn(),
+  findMaps: vi.fn(),
+  findAgents: vi.fn(),
 });
 
 const mockUserRepository = (): UserRepositoryInterface => ({
-  save: jest.fn(),
-  update: jest.fn(),
-  findById: jest.fn(),
-  findByIds: jest.fn().mockReturnValue(Promise.resolve([])),
-  findOneByUsername: jest.fn(),
-  findOneAndDelete: jest.fn(),
-  countDocuments: jest.fn(),
+  save: vi.fn(),
+  update: vi.fn(),
+  findById: vi.fn(),
+  findByIds: vi.fn().mockReturnValue(Promise.resolve([])),
+  findOneByUsername: vi.fn(),
+  findOneAndDelete: vi.fn(),
+  countDocuments: vi.fn(),
 });
 
 const mockAgentsRepository = (): AgentsRepositoryInterface => ({
-  findByIds: jest.fn().mockReturnValue(Promise.resolve([])),
-  save: jest.fn(),
-  update: jest.fn(),
-  findById: jest.fn(),
-  findAll: jest.fn(),
+  findByIds: vi.fn().mockReturnValue(Promise.resolve([])),
+  save: vi.fn(),
+  update: vi.fn(),
+  findById: vi.fn(),
+  findAll: vi.fn(),
+  findByName: vi.fn(),
 });
 
 const mockMapsRepository = (): MapsRepositoryInterface => ({
-  findByIds: jest.fn().mockReturnValue(Promise.resolve([])),
-  save: jest.fn(),
-  update: jest.fn(),
-  findById: jest.fn(),
-  findAll: jest.fn(),
+  findByIds: vi.fn().mockReturnValue(Promise.resolve([])),
+  save: vi.fn(),
+  update: vi.fn(),
+  findById: vi.fn(),
+  findAll: vi.fn(),
+  findByName: vi.fn(),
 });
 
 const mockPostTagsRepository = (): PostTagsRepositoryInterface => ({
-  findByIds: jest.fn().mockReturnValue(Promise.resolve([])),
-  save: jest.fn(),
-  findById: jest.fn(),
-  findAll: jest.fn(),
-  countAll: jest.fn(),
+  findByIds: vi.fn().mockReturnValue(Promise.resolve([])),
+  save: vi.fn(),
+  findAll: vi.fn(),
+  findByName: vi.fn(),
 });
 
 describe('UpdatePostUseCase', () => {
@@ -84,7 +85,7 @@ describe('UpdatePostUseCase', () => {
       postTagsRepository,
     );
 
-    const result = await useCase.execute(post.id.getValue(), {
+    await useCase.execute(post.id.getValue(), {
       description: post.description,
       title: post.title,
       authorIds: [],

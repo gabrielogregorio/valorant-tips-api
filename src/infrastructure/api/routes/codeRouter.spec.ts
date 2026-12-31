@@ -1,13 +1,10 @@
-/* eslint-disable sonarjs/no-hardcoded-credentials */
 import { SECURITY_CODE } from '@/api/config/envs';
 import { createDatabaseMock, requestMock } from '../../../test/utils';
 
 const databaseMock = createDatabaseMock();
 
 let codeGenerate = '';
-let generateCode = 'HA1496FD';
-generateCode = SECURITY_CODE;
-const validKey = { securityCode: generateCode };
+const validKey = { securityCode: SECURITY_CODE };
 
 describe('GenerateUserKeys', () => {
   beforeAll(async () => {
@@ -30,15 +27,14 @@ describe('GenerateUserKeys', () => {
   it('should block generation key with invalid token', async () => {
     const res = await requestMock.post('/code').send({ securityCode: 'Qualquer chave' });
     expect(res.statusCode).toEqual(401);
-    expect(res.body).toEqual({
-      message: 'TOKEN_IS_INVALID_OR_EXPIRED',
-    });
+    expect(res.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
   });
 
   it('should register a user', async () => {
     const newUser = await requestMock.post('/users').send({
       code: codeGenerate,
       username: 'username test',
+      name: 'Nome de teste',
       password: 'example password',
     });
 
@@ -51,17 +47,23 @@ describe('GenerateUserKeys', () => {
       password: 'example password',
     });
 
-    expect(newUser.body).toEqual({ id: expect.stringContaining(''), token: expect.stringContaining('') });
+    expect(newUser.statusCode).toEqual(200);
+    expect(newUser.body).toEqual({
+      userId: expect.any(String),
+      token: expect.any(String),
+      expiresAtIso: expect.any(String),
+    });
   });
 
   it('should block register with repeated token', async () => {
     const res = await requestMock.post('/users').send({
       code: codeGenerate,
-      username: 'username test',
+      username: 'outro usuario',
+      name: 'Nome de teste',
       password: 'example password',
     });
 
-    expect(res.body).toEqual({ error: 'CODE_NOT_FOUND' });
-    expect(res.statusCode).toEqual(409);
+    expect(res.body).toMatchObject({ error: 'CODE_NOT_FOUND' });
+    expect(res.statusCode).toEqual(404);
   });
 });

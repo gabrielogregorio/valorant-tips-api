@@ -1,5 +1,5 @@
-import { PostEntity } from '@/domain/contexts/contexts/post/entity/post';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { PostEntity } from '@/domain/contexts/post/entity/post';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import { DeletePostUseCase } from '.';
 
 const post = PostEntity.restore({
@@ -18,16 +18,16 @@ const post = PostEntity.restore({
 });
 
 const mockRepository = (mockFindById: any): PostRepositoryInterface => ({
-  update: jest.fn(),
-  save: jest.fn(),
-  findById: jest.fn().mockReturnValue(mockFindById),
-  findAll: jest.fn(),
-  findAllByMapAndAgent: jest.fn(),
-  countAll: jest.fn(),
-  findMapsInPosts: jest.fn(),
-  findAgentsByMapInPosts: jest.fn(),
-  findMaps: jest.fn(),
-  findAgents: jest.fn(),
+  update: vi.fn(),
+  save: vi.fn(),
+  findById: vi.fn().mockReturnValue(mockFindById),
+  findAll: vi.fn(),
+  findAllByMapAndAgent: vi.fn(),
+  countAll: vi.fn(),
+  findMapsInPosts: vi.fn(),
+  findAgentsByMapInPosts: vi.fn(),
+  findMaps: vi.fn(),
+  findAgents: vi.fn(),
 });
 
 describe('DeletePostUseCase', () => {

@@ -1,5 +1,5 @@
-import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/contexts/postTagCategory/repository';
-import { PostTagCategoryValueObject } from '@/domain/contexts/contexts/postTagCategory/valueObject';
+import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/postTagCategory/repository';
+import { PostTagCategoryValueObject } from '@/domain/contexts/postTagCategory/valueObject';
 import { PostTagCategory } from './PostTagCategory';
 
 export class PostTagCategoryRepository implements PostTagCategoryRepositoryInterface {

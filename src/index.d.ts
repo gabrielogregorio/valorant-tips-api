@@ -1,13 +1,14 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable sonarjs/unused-import */
-// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
-import express from 'express';
-
-declare module 'express-serve-static-core' {
-  interface Request {
-    data: {
-      userId: string;
-      file: string;
-    };
+// Dados do usuário autenticado, preenchidos pelo middleware userAuth.
+declare global {
+  namespace Express {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- nome imposto pelo Express
+    interface Request {
+      data: {
+        userId: string;
+        file: string;
+      };
+    }
   }
 }
+
+export {};

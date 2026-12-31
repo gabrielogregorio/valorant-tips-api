@@ -1,6 +1,6 @@
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { AgentsValidatorFactory } from '@/domain/contexts/contexts/agents/factory/validator';
+import { Entity } from '@/domain/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { AgentsValidatorFactory } from '@/domain/contexts/agents/factory/validator';
 import { AgentsEntityInterface } from './types';
 
 type AgentsEntityDto = {

@@ -1,25 +1,49 @@
+import { SignJWT, jwtVerify, errors as joseErrors } from 'jose';
 import { Log } from '@/infrastructure/api/logs';
-import jwt from 'jsonwebtoken';
-import { HandleAuthTokenInterface } from '@/application/services/HandleAuthToken';
+import {
+  HandleAuthTokenInterface,
+  HandleAuthTokenPayload,
+  VerifyAuthTokenResponse,
+} from '@/application/services/HandleAuthToken';
+
+const ALGORITHM = 'HS256';
+
+const encodeSecret = (secret: string) => new TextEncoder().encode(secret);
 
 export class HandleAuthToken implements HandleAuthTokenInterface {
-  constructor() {}
+  async generate(payload: HandleAuthTokenPayload, config: { expiresIn: string; secret: string }) {
+    try {
+      const token = await new SignJWT({ ...payload })
+        .setProtectedHeader({ alg: ALGORITHM })
+        .setSubject(payload.userId)
+        .setIssuedAt()
+        .setExpirationTime(config.expiresIn)
+        .sign(encodeSecret(config.secret));
 
-  async generate(
-    payload: { username: string; name: string; userId: string },
-    config: { expiresIn: '128h'; secret: string },
-  ): Promise<{ errors: null | 'ANY_ERROR'; data: { token: string; userId: string } | null }> {
-    return new Promise((resolve) => {
-      jwt.sign(payload, config.secret, { expiresIn: config.expiresIn }, (error, token) => {
-        if (error || token === undefined) {
-          const context =
-            error instanceof Error ? { message: error.message, name: error.name } : { error: String(error) };
-          Log.error(`Error on generate token error`, { token, ...context });
-          return resolve({ data: null, errors: 'ANY_ERROR' });
-        }
+      return { data: { token, userId: payload.userId }, errors: null };
+    } catch (error) {
+      const context = error instanceof Error ? { message: error.message, name: error.name } : { error: String(error) };
+      Log.error('Error on generate token', context);
+      return { data: null, errors: 'ANY_ERROR' as const };
+    }
+  }
 
-        resolve({ data: { token, userId: payload.userId }, errors: null });
-      });
-    });
+  async verify(token: string, secret: string): Promise<VerifyAuthTokenResponse> {
+    try {
+      const { payload } = await jwtVerify(token, encodeSecret(secret), { algorithms: [ALGORITHM] });
+      const { username, name, userId } = payload;
+
+      if (typeof username !== 'string' || typeof userId !== 'string') {
+        return { errors: 'TOKEN_INVALID', data: null };
+      }
+
+      return { errors: null, data: { username, name: typeof name === 'string' ? name : '', userId } };
+    } catch (error) {
+      if (error instanceof joseErrors.JWTExpired) {
+        return { errors: 'TOKEN_EXPIRED', data: null };
+      }
+
+      return { errors: 'TOKEN_INVALID', data: null };
+    }
   }
 }

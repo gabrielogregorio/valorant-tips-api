@@ -1,10 +1,10 @@
 /* eslint-disable max-lines */
-import { CodeRepositoryInterface } from '@/domain/contexts/contexts/code/repository';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { ViewsRepositoryInterface } from '@/domain/contexts/contexts/views/repository';
-import { PasswordHasherInterface } from '@/domain/contexts/services/PasswordHasherInterface';
+import { CodeRepositoryInterface } from '@/domain/contexts/code/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { ViewsRepositoryInterface } from '@/domain/contexts/views/repository';
+import { PasswordHasherInterface } from '@/domain/services/PasswordHasherInterface';
 import { AuthController } from '@/infrastructure/api/controllers/authController';
 import { CodeController } from '@/infrastructure/api/controllers/codeController';
 import { DashboardController } from '@/infrastructure/api/controllers/dashboardController';
@@ -64,7 +64,7 @@ import { GetViewUseCase } from '@/application/contexts/views/useCases/get';
 import { CreateViewUseCase } from '@/application/contexts/views/useCases/add';
 import { HandleAuthToken } from '@/infrastructure/services/HandleAuthToken';
 import { HandleAuthTokenInterface } from '@/application/services/HandleAuthToken';
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
 import { MapsRepository } from '@/infrastructure/contexts/maps/repository/mongo/mapsRepository';
 import { CreateMapUseCase } from '@/application/contexts/maps/useCases/add';
 import { GetMapsUseCaseInterface } from '@/application/contexts/maps/useCases/get/GetMapsUseCaseInterface';
@@ -74,19 +74,19 @@ import { MapsController } from '@/infrastructure/api/controllers/mapsController'
 import { CreateAgentUseCase } from '@/application/contexts/agents/useCases/add';
 import { CreateAgentUseCaseInterface } from '@/application/contexts/agents/useCases/add/CreateAgentUseCaseInterface';
 import { AgentsRepository } from '@/infrastructure/contexts/agents/repository/mongo/agentsRepository';
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
 import { GetAgentsUseCaseInterface } from '@/application/contexts/agents/useCases/get/GetAgentsUseCaseInterface';
 import { GetAgentsUseCase } from '@/application/contexts/agents/useCases/get';
 import { AgentsControllerInterface } from '@/infrastructure/api/controllers/AgentsControllerInterface';
 import { AgentsController } from '@/infrastructure/api/controllers/agentsController';
-import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/contexts/postTagCategory/repository';
+import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/postTagCategory/repository';
 import { PostTagCategoryRepository } from '@/infrastructure/contexts/postTagCategory/repository/mongo/postTagCategoryRepository';
 import { CreatePostTagCategoryUseCase } from '@/application/contexts/postTagCategory/useCases/add';
 import { GetPostTagCategoryUseCaseInterface } from '@/application/contexts/postTagCategory/useCases/get/GetPostTagCategoryUseCaseInterface';
 import { GetPostTagCategoryUseCase } from '@/application/contexts/postTagCategory/useCases/get';
 import { PostTagCategoryController } from '@/infrastructure/api/controllers/postTagCategoryController';
 import { PostTagCategoryControllerInterface } from '@/infrastructure/api/controllers/PostTagCategoryControllerInterface';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
 import { PostTagsRepository } from '@/infrastructure/contexts/postTags/repository/mongo/postTagsRepository';
 import { CreatePostTagsUseCaseInterface } from '@/application/contexts/postTags/useCases/add/CreatePostTagsUseCaseInterface';
 import { CreatePostTagsUseCase } from '@/application/contexts/postTags/useCases/add';
@@ -98,7 +98,7 @@ import { CreatePostTagCategoryUseCaseInterface } from '@/application/contexts/po
 import { HandleUploadFile } from '@/infrastructure/services/HandleUploadFile';
 import { DeletePostUseCaseInterface } from '@/application/contexts/post/useCases/deleteById/DeletePostUseCaseInterface';
 import { UpdateMapUseCase } from '@/application/contexts/maps/useCases/update';
-import { UpdateMapUseCaseInterface } from '@/application/contexts/maps/useCases/update/UpdateMapUseCaseInterface copy';
+import { UpdateMapUseCaseInterface } from '@/application/contexts/maps/useCases/update/UpdateMapUseCaseInterface';
 import { CreateMapUseCaseInterface } from '@/application/contexts/maps/useCases/add/CreateMapUseCaseInterface';
 import { UpdateAgentUseCaseInterface } from '@/application/contexts/agents/useCases/update/UpdateAgentUseCaseInterface';
 import { UpdateAgentUseCase } from '@/application/contexts/agents/useCases/update';
@@ -110,7 +110,7 @@ import { FindAvailableMapsUseCaseInterface } from '@/application/contexts/maps/u
 import { FindAvailableMapsUseCase } from '@/application/contexts/maps/useCases/findAvailableMaps';
 import { FindAvailableAgentsByMapsUseCaseInterface } from '@/application/contexts/agents/useCases/findAvailableAgentsByMaps/findAvailableAgentsByMapsUseCase';
 import { FindAvailableAgentsByMapsUseCase } from '@/application/contexts/agents/useCases/findAvailableAgentsByMaps';
-import { NODE_ENV } from '../config/envs';
+import { JWT_SECRET, NODE_ENV } from '../config/envs';
 
 export class AppDependencyInjector {
   private static _dashboardControllerInstance: DashboardControllerInterface;
@@ -348,7 +348,6 @@ export class AppDependencyInjector {
         this.handleUploadFile,
         this.storageService,
         this.findAvailableAgentsByMapUseCase,
-        this.findAvailableAgentsByMapUseCase,
       );
     }
 
@@ -483,7 +482,12 @@ export class AppDependencyInjector {
 
   static get loginUseCase(): LoginUseCaseInterface {
     if (!this._loginUseCaseInstance) {
-      this._loginUseCaseInstance = new LoginUseCase(this.userRepository, this.passwordHasher, this.handleAuthToken);
+      this._loginUseCaseInstance = new LoginUseCase(
+        this.userRepository,
+        this.passwordHasher,
+        this.handleAuthToken,
+        JWT_SECRET,
+      );
     }
 
     return this._loginUseCaseInstance;

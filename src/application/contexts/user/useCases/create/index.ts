@@ -1,13 +1,13 @@
 import { AppError } from '@/application/errors/AppError';
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { CodeRepositoryInterface } from '@/domain/contexts/contexts/code/repository';
+import { UserEntity } from '@/domain/contexts/user/entity/user';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { CodeRepositoryInterface } from '@/domain/contexts/code/repository';
 import {
   CreateUserInputDtoInterface,
   CreateUserOutputDtoInterface,
   CreateUserUseCaseInterface,
 } from '@/application/contexts/user/useCases/create/CreateUserUseCaseInterface';
-import { PasswordHasherInterface } from '@/domain/contexts/services/PasswordHasherInterface';
+import { PasswordHasherInterface } from '@/domain/services/PasswordHasherInterface';
 
 export class CreateUserUseCase implements CreateUserUseCaseInterface {
   constructor(
@@ -20,23 +20,21 @@ export class CreateUserUseCase implements CreateUserUseCaseInterface {
     code: string,
     { username, password, imageUrl, name }: CreateUserInputDtoInterface,
   ): Promise<CreateUserOutputDtoInterface> => {
-    const codeEntity = await this._codeRepository.findByCode(code);
-    if (!codeEntity) {
-      throw new AppError('CODE_NOT_FOUND', { code, username, imageUrl });
-    }
-
     const userFound = await this._userRepository.findOneByUsername(username);
     if (userFound) {
       throw new AppError('USERNAME_ALREADY_EXISTS', { username });
     }
 
-    codeEntity.useCode();
-
-    this._codeRepository.updateEntity(codeEntity);
+    // Consumo atômico: dois cadastros simultâneos não conseguem usar o mesmo código.
+    const codeEntity = await this._codeRepository.consume(code);
+    if (!codeEntity) {
+      throw new AppError('CODE_NOT_FOUND', { username });
+    }
     const user = UserEntity.create({
       username,
       password: await this._passwordHasher.generateHashPassword(password),
       name,
+      imageUrl: imageUrl ?? '',
     });
 
     if (imageUrl) {

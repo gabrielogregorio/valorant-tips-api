@@ -1,5 +1,5 @@
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
+import { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
 import { PostTags } from './PostTags';
 
 export class PostTagsRepository implements PostTagsRepositoryInterface {

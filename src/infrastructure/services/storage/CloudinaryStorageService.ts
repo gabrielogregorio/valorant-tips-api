@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-import cloudinary from 'cloudinary';
-import streamifier from 'streamifier';
+import { v2 as cloudinary } from 'cloudinary';
 import { StorageServiceInterface } from '@/application/services/StorageServiceInterface';
 import { CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, CLOUDINARY_CLOUD_NAME } from '@/infrastructure/api/config/envs';
 
 export class CloudinaryStorageService implements StorageServiceInterface {
-  private readonly cloudinary = cloudinary.v2;
+  private readonly cloudinary = cloudinary;
 
   constructor() {
     this.cloudinary.config({
@@ -24,7 +23,7 @@ export class CloudinaryStorageService implements StorageServiceInterface {
         resolve(result.secure_url);
       });
 
-      streamifier.createReadStream(buffer).pipe(stream); // Buffer to ReadStream
+      stream.end(buffer);
     });
   }
 }

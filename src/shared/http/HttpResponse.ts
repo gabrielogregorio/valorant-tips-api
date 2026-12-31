@@ -10,14 +10,6 @@ export interface HttpEnvelopeInterface<T> {
   };
 }
 
-export interface HttpErrorEnvelopeInterface {
-  error: {
-    code: string;
-    message: string;
-    details?: unknown;
-  };
-}
-
 export class HttpResponse {
   static ok<T>(res: Response, data: T, meta?: HttpEnvelopeInterface<T>['meta']): Response {
     const envelope: HttpEnvelopeInterface<T> = {
@@ -35,18 +27,6 @@ export class HttpResponse {
   }
 
   static noContent(res: Response): Response {
-    return res.status(204).send(); // sem conetudo
-  }
-
-  static badRequest(res: Response, message: string, code = 'BAD_REQUEST'): Response {
-    return res.status(400).json({ error: { code, message } });
-  }
-
-  static notFound(res: Response, message = 'Resource not found'): Response {
-    return res.status(404).json({ error: { code: 'NOT_FOUND', message } });
-  }
-
-  static internalError(res: Response): Response {
-    return res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } });
+    return res.status(204).send();
   }
 }

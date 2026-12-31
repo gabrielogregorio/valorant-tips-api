@@ -1,5 +1,5 @@
-import { ValidatorInterface } from '@/domain/contexts/common/validators';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
+import type { ValidatorInterface } from '@/domain/common/validators';
+import type { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
 import { ValidationError } from '@/infrastructure/contexts/validationError';
 import { z } from 'zod';
 
@@ -22,10 +22,10 @@ export class PostTagsZodValidator implements ValidatorInterface<PostTagsValueObj
     }
 
     throw new ValidationError(
-      result.error.errors.map((item) => ({
-        location: item.path[0].toString(),
+      result.error.issues.map((item) => ({
+        location: String(item.path[0] ?? ''),
         message: item.message,
-        path: item.path.reduce((prev, current) => (prev ? `${prev}.${current}` : String(current)), '').toString(),
+        path: item.path.map(String).join('.'),
         type: item.code,
       })),
     );

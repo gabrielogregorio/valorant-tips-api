@@ -1,0 +1,16 @@
+name: 'Setup Environment'
+description: 'Node.js 24 + pnpm com cache de dependências'
+runs:
+  using: 'composite'
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - name: Use Node.js 24
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: 'pnpm'
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

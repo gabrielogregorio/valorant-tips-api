@@ -1,5 +1,5 @@
-import { ValidatorInterface } from '@/domain/contexts/common/validators';
-import { CodeEntity } from '@/domain/contexts/contexts/code/entity';
+import type { ValidatorInterface } from '@/domain/common/validators';
+import type { CodeEntity } from '@/domain/contexts/code/entity';
 import { CodeZodValidator } from '@/infrastructure/contexts/code/validator';
 
 export class CodeValidatorFactory {

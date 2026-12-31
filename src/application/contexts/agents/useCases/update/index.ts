@@ -1,5 +1,5 @@
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { DomainError } from '@/domain/contexts/errors';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { DomainError } from '@/domain/errors';
 import {
   UpdateAgentMapInputInterface,
   UpdateAgentUseCaseInterface,

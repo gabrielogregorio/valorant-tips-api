@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { ViewsRepositoryInterface } from '@/domain/contexts/contexts/views/repository';
-import { ViewsValueObject } from '@/domain/contexts/contexts/views/valueObject';
+import { ViewsRepositoryInterface } from '@/domain/contexts/views/repository';
+import { ViewsValueObject } from '@/domain/contexts/views/valueObject';
 import { View } from './View';
 
 export class ViewsRepository implements ViewsRepositoryInterface {
@@ -21,14 +21,12 @@ export class ViewsRepository implements ViewsRepositoryInterface {
   findAll = async (): Promise<ViewsValueObject[]> => {
     const views = await View.find();
 
-    // @ts-ignore
-    return views.map((item) => ViewsValueObject.restore({ dateAccess: item.dateAccess, ip: item.ip }));
+    return views.map((item) => ViewsValueObject.restore({ dateAccess: item.dateAccess as Date, ip: String(item.ip) }));
   };
 
   findAllDistinctIp = async (): Promise<string[]> => {
     const items = await View.find().distinct('ip');
 
-    // @ts-ignore
-    return items;
+    return items.map(String);
   };
 }

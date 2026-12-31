@@ -1,4 +1,4 @@
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
 import {
   FindAllSuggestionsUseCaseInterface,
   FindAllSuggestionsOutputDtoInterface,

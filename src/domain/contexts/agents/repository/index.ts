@@ -1,5 +1,5 @@
-import { RepositoryInterface } from '@/domain/contexts/common/repository/customRepository.interface';
-import { AgentsEntity } from '@/domain/contexts/contexts/agents/entity';
+import { RepositoryInterface } from '@/domain/common/repository/customRepository.interface';
+import { AgentsEntity } from '@/domain/contexts/agents/entity';
 
 export interface AgentsRepositoryInterface extends RepositoryInterface<AgentsEntity> {
   save: (agent: AgentsEntity) => Promise<AgentsEntity>;

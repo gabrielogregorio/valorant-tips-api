@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
+import { UserEntity } from '@/domain/contexts/user/entity/user';
 
 export class UserFactory {
   static mongoDataToUserEntity(userMongoData: any): UserEntity {
@@ -8,11 +8,8 @@ export class UserFactory {
       password: userMongoData.password,
       username: userMongoData.username,
       name: userMongoData.name,
+      imageUrl: userMongoData.imageUrl ?? '',
     });
-
-    if (userMongoData.image) {
-      userEntity.changeImageUrl(userMongoData.imageUrl);
-    }
 
     return userEntity;
   }

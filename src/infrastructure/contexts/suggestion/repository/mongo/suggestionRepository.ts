@@ -1,6 +1,7 @@
-import { SuggestionEntityInterface } from '@/domain/contexts/contexts/suggestion/entity/interfaces';
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
-import { SuggestionEntity } from '@/domain/contexts/contexts/suggestion/entity';
+import { AppError } from '@/application/errors/AppError';
+import { SuggestionEntityInterface } from '@/domain/contexts/suggestion/entity/interfaces';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
+import { SuggestionEntity } from '@/domain/contexts/suggestion/entity';
 import { Suggestion } from './Suggestion';
 
 export class SuggestionRepository implements SuggestionRepositoryInterface {
@@ -23,7 +24,7 @@ export class SuggestionRepository implements SuggestionRepositoryInterface {
   findById = async (id: string): Promise<SuggestionEntityInterface> => {
     const suggestion = await Suggestion.findOne({ id });
     if (!suggestion) {
-      throw new Error('Suggestion not found');
+      throw new AppError('SUGGESTION_NOT_FOUND', { id });
     }
 
     return SuggestionEntity.restore({
@@ -56,9 +57,13 @@ export class SuggestionRepository implements SuggestionRepositoryInterface {
   update = async (payload: SuggestionEntityInterface): Promise<SuggestionEntityInterface> => {
     const suggestion = await Suggestion.findOneAndUpdate(
       { id: payload.id.getValue() },
-      { $set: payload },
+      { $set: { status: payload.status, description: payload.description, email: payload.email } },
       { new: true },
     );
+
+    if (!suggestion) {
+      throw new AppError('SUGGESTION_NOT_FOUND', { id: payload.id.getValue() });
+    }
 
     return SuggestionEntity.restore({
       description: suggestion.description,
@@ -69,6 +74,10 @@ export class SuggestionRepository implements SuggestionRepositoryInterface {
       status: suggestion.status,
       updatedAt: suggestion.updatedAt,
     });
+  };
+
+  deleteById = async (id: string): Promise<void> => {
+    await Suggestion.deleteOne({ id });
   };
 
   count = async (): Promise<number> => Suggestion.countDocuments({});

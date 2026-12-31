@@ -1,7 +1,7 @@
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
-import { ViewsRepositoryInterface } from '@/domain/contexts/contexts/views/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
+import { ViewsRepositoryInterface } from '@/domain/contexts/views/repository';
 import { DashboardUseCaseInterface, DashboardOutputDtoInterface } from './DashboardUseCaseInterface';
 
 export class DashboardUseCase implements DashboardUseCaseInterface {

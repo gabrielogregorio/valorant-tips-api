@@ -58,13 +58,12 @@ export interface PostViewModelOutputInterface {
 
 export class PostPresenter {
   static toViewModel(input: PostPresenterInputInterface): PostViewModelOutputInterface {
-    console.log(input.authors);
     return {
       title: input.title,
       description: input.description,
       agents: input.agents,
       authors: input.authors.map((author) => ({
-        imageUrl: author.imageUrl ? getImagePath(author.imageUrl) : undefined,
+        imageUrl: author.imageUrl ? getImagePath(author.imageUrl) : '',
         username: author.username,
         id: author.id,
       })),

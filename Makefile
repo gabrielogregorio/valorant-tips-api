@@ -3,14 +3,11 @@
 d: dev
 test: tests
 log: logs
-log-api: logs-api
-la: logs-api
+log-api: logs
+la: logs
 
 dev: start-setup
-	@docker compose -f ./docker-compose.dev.yaml up -d
-
-seed:
-	@docker exec  vavatips-api pnpm ts-node-dev -r tsconfig-paths/register --transpile-only --ignore-watch node_modules --no-notify src/seed.ts
+	@docker compose -f ./docker-compose.dev.yaml up -d --build --renew-anon-volumes
 
 build:start-setup
 	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans --volumes
@@ -21,29 +18,8 @@ down:
 	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans --volumes
 	@docker compose -f ./docker-compose.test.yaml down --remove-orphans --volumes
 
-delete-universe:
-	@make down-all & make delete-all-containers & make delete-all-networks & make delete-all-volumes & make delete-all-images & make delete-all-unsed-images & pnpm cache clean
-
-delete-all-unsed-images:
-	@docker image prune -a
-
 status:
 	@docker stats
-
-down-all:
-	@docker ps -q | xargs -r docker stop
-
-delete-all-containers:
-	@docker ps -aq | xargs -r docker rm
-
-delete-all-networks:
-	@docker network ls -q | grep -v -e "bridge" -e "host" -e "none" | xargs -r docker network rm
-
-delete-all-volumes:
-	@docker volume ls -q | xargs -r docker volume rm
-
-delete-all-images:
-	@docker images -q | xargs -r docker rmi
 
 stop:
 	@docker compose -f ./docker-compose.dev.yaml stop

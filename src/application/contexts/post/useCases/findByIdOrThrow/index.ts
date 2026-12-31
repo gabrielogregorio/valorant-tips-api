@@ -1,5 +1,5 @@
 import { AppError } from '@/application/errors/AppError';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import {
   FindPostByIdOrThrowUseCaseInterface,
   FindPostByIdOrThrowUseCaseOutputDtoInterface,

@@ -1,5 +1,5 @@
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { MapsEntity } from '@/domain/contexts/contexts/maps/entity';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { MapsEntity } from '@/domain/contexts/maps/entity';
 import { Maps } from './Maps';
 
 export class MapsRepository implements MapsRepositoryInterface {

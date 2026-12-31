@@ -1,6 +1,6 @@
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { AgentsEntity } from '@/domain/contexts/contexts/agents/entity';
-import { DomainError } from '@/domain/contexts/errors';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { AgentsEntity } from '@/domain/contexts/agents/entity';
+import { DomainError } from '@/domain/errors';
 import { CreateAgentUseCaseInterface, CreateAgentUseCaseOutputDtoInterface } from './CreateAgentUseCaseInterface';
 
 export class CreateAgentUseCase implements CreateAgentUseCaseInterface {

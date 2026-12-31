@@ -1,243 +1,120 @@
-import { createDatabaseMock, requestMock } from '../../../test/utils';
-import { SECURITY_CODE } from '../config/envs';
-
-const mockTests = {
-  username2: 'userTest',
-  password2: 'userTest',
-};
+import { createDatabaseMock, createUserMocker, requestMock } from '../../../test/utils';
 
 const databaseMock = createDatabaseMock();
 
-let codeGenerate = '';
-let token = { authorization: '' };
-let postId = '213';
+let authorization = { authorization: '' };
+let postId = '';
 
-const post = {
-  title: 'Titulo de um post maluco',
-  description: 'Descrição maluca',
-  tags: {
-    moment: 'ComeçoPartida',
-    difficult: 'hard',
-    ability: 'Spot',
-    side: 'Atacantes',
-    map: 'Ascent',
-    mapPosition: 'heaven',
-    agent: 'Sova',
-  },
-  imgs: [
-    {
-      id: '1',
-      description: 'Primeiro mire no pontinho roxo indicado',
-      image: 'image/pontinho.png',
-    },
-    {
-      id: '2',
-      description: 'Depois solte a flexa com 1.5 de força',
-      image: 'img/pontinho2.png',
-    },
+const postFields = {
+  title: 'Smoke de céu na A',
+  description: 'Funciona no começo do round',
+  steps: [
+    { description: 'Mire no canto da caixa', imageUrl: '/posts/passo-1.webp' },
+    { description: 'Solte o smoke com o botão direito', imageUrl: '/posts/passo-2.webp' },
   ],
 };
 
-const postEdited = {
-  title: 'Titulo de um post maluco Editado',
-  description: 'Descrição maluca 2',
-  tags: {
-    moment: 'ComeçoPartida',
-    difficult: 'Facil',
-    ability: 'Spot',
-    side: 'Atacantes',
-    map: 'Ascent',
-    mapPosition: 'heaven',
-    agent: 'Sova',
-  },
-  imgs: [
-    {
-      id: '1',
-      description: 'Primeiro mire no pontinho roxo indicado',
-      image: 'img/pontinho.png',
-    },
-    {
-      id: '2',
-      description: 'Depois solte a flexa com 1.5 de força',
-      image: 'img/pontinho2.png',
-    },
-  ],
+const editedFields = {
+  title: 'Smoke de céu na A (revisado)',
+  description: 'Funciona também no meio do round',
+  steps: [{ description: 'Mire no canto da caixa', imageUrl: '/posts/passo-1.webp' }],
 };
+
+const sendPost = (request: ReturnType<typeof requestMock.post>, fields: typeof postFields) =>
+  request
+    .set(authorization)
+    .field('title', fields.title)
+    .field('description', fields.description)
+    .field('agentIds', '[]')
+    .field('mapIds', '[]')
+    .field('steps', JSON.stringify(fields.steps));
 
 beforeAll(async () => {
   await databaseMock.e2eTestConnect();
 
-  const res = await requestMock.post('/code').send({ securityCode: SECURITY_CODE });
-
-  codeGenerate = res.body.token;
-  await requestMock
-    .post('/users')
-    .send({ username: mockTests.username2, password: mockTests.password2, code: codeGenerate });
-  const res3 = await requestMock.post('/auth').send({ username: mockTests.username2, password: mockTests.password2 });
-
-  token = { authorization: `${res3.body.token}` };
+  const user = await createUserMocker();
+  authorization = user.authorization;
 });
 
 afterAll(async () => {
   await databaseMock.e2eDrop();
-  await databaseMock.close();
 });
 
 describe('Posts', () => {
-  it('should create a post', async () => {
-    const res = await requestMock.post('/posts').set(token).send(post);
-    postId = res.body.id;
+  it('cria um post com os passos enviados', async () => {
+    const res = await sendPost(requestMock.post('/posts'), postFields);
+    postId = res.body.data.id;
 
-    const bodyResponse = {
-      ...res.body,
-      id: postId,
-    };
-    expect(bodyResponse).toMatchObject({
-      id: postId,
-      title: 'Titulo de um post maluco',
-      description: 'Descrição maluca',
-      user: {
-        username: 'userTest',
-        image: '',
-      },
-      tags: {
-        moment: 'ComeçoPartida',
-        difficult: 'hard',
-        ability: 'Spot',
-        side: 'Atacantes',
-        map: 'Ascent',
-        mapPosition: 'heaven',
-        agent: 'Sova',
-      },
-      imgs: [
-        { description: 'Primeiro mire no pontinho roxo indicado' },
-        { description: 'Depois solte a flexa com 1.5 de força' },
-      ],
+    expect(res.statusCode).toEqual(201);
+    expect(res.body.data).toMatchObject({
+      title: postFields.title,
+      description: postFields.description,
+      authors: [{ username: 'userTest' }],
+      steps: [{ description: 'Mire no canto da caixa' }, { description: 'Solte o smoke com o botão direito' }],
     });
-    expect(res.statusCode).toEqual(200);
   });
 
-  it('should block register a new user by user not exists', async () => {
-    const res = await requestMock.post('/posts').send(post);
-    expect(res.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+  it('recusa criar post sem token', async () => {
+    const res = await requestMock.post('/posts').field('title', postFields.title);
+
     expect(res.statusCode).toEqual(401);
+    expect(res.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
   });
 
-  it('should block register with invalid data', async () => {
-    const res = await requestMock.post('/posts').set(token).send({});
-    expect(res.body).toEqual({ message: 'PAYLOAD_IS_INVALID' });
+  it('recusa criar post sem título e sem passos', async () => {
+    const res = await requestMock.post('/posts').set(authorization).send({});
+
     expect(res.statusCode).toEqual(400);
+    expect(res.body).toMatchObject({ error: 'PAYLOAD_IS_INVALID' });
   });
 
-  it('should edit user', async () => {
-    const res = await requestMock.put(`/posts/${postId}`).set(token).send(postEdited);
-    expect(res.statusCode).toEqual(200);
+  it('recusa passos com JSON inválido com 400, não 500', async () => {
+    const res = await requestMock
+      .post('/posts')
+      .set(authorization)
+      .field('title', postFields.title)
+      .field('steps', '[{quebrado');
 
-    expect(res.body.id).toBeDefined();
-    const bodyExpected = {
-      ...res.body,
-    };
-    expect(bodyExpected).toEqual({
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toMatchObject({ error: 'PAYLOAD_IS_INVALID' });
+  });
+
+  it('edita o post e mantém o autor', async () => {
+    const res = await sendPost(requestMock.put(`/posts/${postId}`), editedFields);
+
+    expect(res.statusCode).toEqual(200);
+    expect(res.body.data).toMatchObject({
       id: postId,
-      title: 'Titulo de um post maluco Editado',
-      description: 'Descrição maluca 2',
-      user: {
-        username: 'userTest',
-        image: '',
-      },
-      tags: {
-        moment: 'ComeçoPartida',
-        difficult: 'Facil',
-        ability: 'Spot',
-        side: 'Atacantes',
-        map: 'Ascent',
-        mapPosition: 'heaven',
-        agent: 'Sova',
-      },
-      imgs: [
-        { id: '1', description: 'Primeiro mire no pontinho roxo indicado', image: 'img/pontinho.png' },
-        { id: '2', description: 'Depois solte a flexa com 1.5 de força', image: 'img/pontinho2.png' },
-      ],
+      title: editedFields.title,
+      description: editedFields.description,
+      authors: [{ username: 'userTest' }],
+      steps: [{ description: 'Mire no canto da caixa' }],
     });
   });
 
-  it('should get user edited', async () => {
-    const res = await requestMock.get(`/posts/${postId}`).set(token);
-
-    const bodyExpected = {
-      ...res.body,
-    };
+  it('busca o post editado pelo id', async () => {
+    const res = await requestMock.get(`/posts/${postId}`).set(authorization);
 
     expect(res.statusCode).toEqual(200);
-    expect(bodyExpected).toEqual({
-      id: postId,
-      title: 'Titulo de um post maluco Editado',
-      description: 'Descrição maluca 2',
-      user: {
-        image: '',
-        username: 'userTest',
-      },
-      tags: {
-        moment: 'ComeçoPartida',
-        difficult: 'Facil',
-        ability: 'Spot',
-        side: 'Atacantes',
-        map: 'Ascent',
-        mapPosition: 'heaven',
-        agent: 'Sova',
-      },
-      imgs: [
-        { id: '1', description: 'Primeiro mire no pontinho roxo indicado', image: 'img/pontinho.png' },
-        { id: '2', description: 'Depois solte a flexa com 1.5 de força', image: 'img/pontinho2.png' },
-      ],
-    });
+    expect(res.body.data).toMatchObject({ id: postId, title: editedFields.title });
   });
 
-  it('should return all posts', async () => {
-    const res = await requestMock.get(`/posts`);
-
-    expect(res.body).toEqual({
-      posts: [
-        {
-          id: postId,
-          title: 'Titulo de um post maluco Editado',
-          description: 'Descrição maluca 2',
-          user: {
-            username: 'userTest',
-            image: '',
-          },
-          tags: {
-            ability: 'Spot',
-            agent: 'Sova',
-            difficult: 'Facil',
-            map: 'Ascent',
-            mapPosition: 'heaven',
-            moment: 'ComeçoPartida',
-            side: 'Atacantes',
-          },
-          imgs: [
-            {
-              description: 'Primeiro mire no pontinho roxo indicado',
-              image: 'img/pontinho.png',
-              id: '1',
-            },
-            {
-              description: 'Depois solte a flexa com 1.5 de força',
-              image: 'img/pontinho2.png',
-              id: '2',
-            },
-          ],
-        },
-      ],
-    });
+  it('lista os posts', async () => {
+    const res = await requestMock.get('/posts');
 
     expect(res.statusCode).toEqual(200);
+    expect(res.body.data).toEqual([expect.objectContaining({ id: postId, title: editedFields.title })]);
   });
 
-  it('should delete a post', async () => {
-    const res = await requestMock.delete(`/posts/${postId}`).set(token);
+  it('apaga o post', async () => {
+    const res = await requestMock.delete(`/posts/${postId}`).set(authorization);
 
     expect(res.statusCode).toEqual(204);
-    expect(res.body).toEqual({});
+  });
+
+  it('não lista o post apagado', async () => {
+    const res = await requestMock.get('/posts');
+
+    expect(res.body.data).toEqual([]);
   });
 });

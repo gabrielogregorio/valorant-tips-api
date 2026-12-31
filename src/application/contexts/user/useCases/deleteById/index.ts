@@ -1,4 +1,4 @@
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
 import { DeleteUserByIdUseCaseInterface } from './DeleteUserByIdUseCaseInterface';
 
 export class DeleteUserByIdUseCase implements DeleteUserByIdUseCaseInterface {

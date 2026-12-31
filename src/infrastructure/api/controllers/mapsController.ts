@@ -2,7 +2,7 @@
 import { Request, Response } from 'express';
 import { MapsControllerInterface } from '@/infrastructure/api/controllers/MapsControllerInterface';
 import { GetMapsUseCaseInterface } from '@/application/contexts/maps/useCases/get/GetMapsUseCaseInterface';
-import { UpdateMapUseCaseInterface } from '@/application/contexts/maps/useCases/update/UpdateMapUseCaseInterface copy';
+import { UpdateMapUseCaseInterface } from '@/application/contexts/maps/useCases/update/UpdateMapUseCaseInterface';
 import { CreateMapUseCaseInterface } from '@/application/contexts/maps/useCases/add/CreateMapUseCaseInterface';
 import { StorageServiceInterface } from '@/application/services/StorageServiceInterface';
 import { UpdateMapPresenter } from '@/application/contexts/maps/presenters/UpdateMapPresenter';
@@ -34,7 +34,7 @@ export class MapsController implements MapsControllerInterface {
     }
 
     const map = await this._updateMapUseCase.execute({
-      id: req.params.id,
+      id: String(req.params.id),
       name,
       imageUrl, // pode ser undefined
     });

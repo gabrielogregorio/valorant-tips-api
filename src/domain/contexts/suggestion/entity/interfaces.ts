@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
 
 export type StatusSuggestionType = 'accepted' | 'rejected' | 'waiting';
 
@@ -12,5 +12,4 @@ export interface SuggestionEntityInterface {
   get createdAt(): string;
   get updatedAt(): string;
   updateStatus: (status: any) => void;
-  delete: () => void;
 }

@@ -1,5 +1,1 @@
-#!/usr/bin/env sh
-# chmod +x .husky/*
-. "$(dirname -- "$0")/_/husky.sh"
-
-pnpm commitlint --edit $1
+pnpm exec commitlint --edit "$1"

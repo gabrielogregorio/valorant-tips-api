@@ -1,20 +1,21 @@
+import type { Mock } from 'vitest';
 import { SECURITY_CODE } from '@/infrastructure/api/config/envs';
 import { CodeController } from '@/infrastructure/api/controllers/codeController';
 import { Response } from 'express';
 
-const mockCodeService = { execute: jest.fn() };
+const mockCodeService = { execute: vi.fn() };
 const codeController = new CodeController(mockCodeService as any);
 
 describe('Code Controller', () => {
   let mockResponse: Partial<Response>;
-  let mockSend: jest.Mock;
-  let mockJson: jest.Mock;
-  let mockStatus: jest.Mock;
+  let mockSend: Mock;
+  let mockJson: Mock;
+  let mockStatus: Mock;
 
   beforeEach(() => {
-    mockSend = jest.fn();
-    mockJson = jest.fn();
-    mockStatus = jest.fn().mockReturnValue({ json: jest.fn(), send: mockSend });
+    mockSend = vi.fn();
+    mockJson = vi.fn();
+    mockStatus = vi.fn().mockReturnValue({ json: vi.fn(), send: mockSend });
     mockResponse = {
       json: mockJson,
       status: mockStatus,

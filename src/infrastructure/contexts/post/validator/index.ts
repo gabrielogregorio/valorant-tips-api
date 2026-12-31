@@ -1,5 +1,5 @@
-import { ValidatorInterface } from '@/domain/contexts/common/validators';
-import { PostEntity } from '@/domain/contexts/contexts/post/entity/post';
+import type { ValidatorInterface } from '@/domain/common/validators';
+import type { PostEntity } from '@/domain/contexts/post/entity/post';
 import { ValidationError } from '@/infrastructure/contexts/validationError';
 import { z } from 'zod';
 
@@ -20,10 +20,10 @@ export class PostZodValidator implements ValidatorInterface<PostEntity> {
     }
 
     throw new ValidationError(
-      result.error.errors.map((item) => ({
-        location: item.path[0].toString(),
+      result.error.issues.map((item) => ({
+        location: String(item.path[0] ?? ''),
         message: item.message,
-        path: item.path.reduce((prev, current) => (prev ? `${prev}.${current}` : String(current)), '').toString(),
+        path: item.path.map(String).join('.'),
         type: item.code,
       })),
     );

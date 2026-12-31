@@ -6,7 +6,7 @@ db.users.insertMany([
     username: 'developer',
     name: 'developer',
     imageUrl: '/users/profile.webp',
-    password: '$2b$10$x9kHitv7zcZneMo3p/sz7u328xbhWkgjYfFrNr4NzZIiMAdK1bydK',
+    password: 'scrypt$131072$8$1$tpBdCbvIfn17U4KEyazXjA==$GgTNFL+brzEG9Ddj2KWbdt1KqcLFTxD+6pdpxGanRuWOTn7mW5heSKHt7niceaTMz9/droAgZcJ0mbQpFbsNtg==', // senha de desenvolvimento: developer,
     createdAt: new Date('2021-11-28T16:29:55.475Z'),
     updatedAt: new Date('2021-11-28T16:29:55.475Z'),
     __v: 0,

@@ -1,7 +1,7 @@
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { CodeValidatorFactory } from '@/domain/contexts/contexts/code/factory/validator';
-import { DomainError } from '@/domain/contexts/errors';
+import { Entity } from '@/domain/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { CodeValidatorFactory } from '@/domain/contexts/code/factory/validator';
+import { DomainError } from '@/domain/errors';
 
 export interface CodeEntityInterface {
   get code(): UniqueId;

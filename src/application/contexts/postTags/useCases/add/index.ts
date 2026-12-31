@@ -1,7 +1,7 @@
-import { DomainError } from '@/domain/contexts/errors';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
-import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/contexts/postTagCategory/repository';
+import { DomainError } from '@/domain/errors';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
+import { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
+import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/postTagCategory/repository';
 import {
   CreatePostTagsUseCaseInterface,
   CreatePostTagsUseCaseOutputDtoInterface,
