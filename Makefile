@@ -1,4 +1,4 @@
-.PHONY: dev
+.PHONY: dev build down stop reset-db dev-db build-db build-test tests test-only
 
 d: dev
 test: tests
@@ -9,13 +9,13 @@ la: logs
 dev: start-setup
 	@docker compose -f ./docker-compose.dev.yaml up -d --build --renew-anon-volumes
 
-build:start-setup
-	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans --volumes
-	@docker compose -f ./docker-compose.dev.yaml build --no-cache --progress=plain
-	@docker compose -f ./docker-compose.dev.yaml up -d --force-recreate
+# Rebuild sem cache só da API; o Mongo segue de pé e o banco de dev é preservado.
+build: start-setup
+	@docker compose -f ./docker-compose.dev.yaml build --no-cache --progress=plain vavatips-api
+	@docker compose -f ./docker-compose.dev.yaml up -d --force-recreate --renew-anon-volumes vavatips-api
 
 down:
-	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans --volumes
+	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans
 	@docker compose -f ./docker-compose.test.yaml down --remove-orphans --volumes
 
 status:
@@ -24,6 +24,11 @@ status:
 stop:
 	@docker compose -f ./docker-compose.dev.yaml stop
 	@docker compose -f ./docker-compose.test.yaml stop
+
+# Apaga o banco de dev e sobe de novo com o seed (database/dev/seed-dev-only.js).
+reset-db: start-setup
+	@docker compose -f ./docker-compose.dev.yaml down --remove-orphans --volumes
+	@docker compose -f ./docker-compose.dev.yaml up -d --build --renew-anon-volumes
 
 dev-db: start-setup
 	@docker compose -f ./docker-compose.dev.yaml up -d vavatips-api-mongodb
