@@ -11,13 +11,6 @@
   <img src="https://img.shields.io/github/contributors/gabrielogregorio/vavatips-api" alt="GitHub contributors"> 
   <img src="https://img.shields.io/github/languages/count/gabrielogregorio/vavatips-api" alt="GitHub language count">
   <img src="https://img.shields.io/github/repo-size/gabrielogregorio/vavatips-api" alt="GitHub repo size">
-  <br>
-  <a href="https://www.codacy.com/gh/gabrielogregorio/valorant-tips-api/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips-api&utm_campaign=Badge_Grade">
-    <img src="https://app.codacy.com/project/badge/Grade/7b87ad678dc34a92b1f1a7dea10d1f9e" alt="Codacy Badge">
-  </a>
-  <a href="https://www.codacy.com/gh/gabrielogregorio/valorant-tips-api/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips-api&utm_campaign=Badge_Coverage">
-    <img src="https://app.codacy.com/project/badge/Coverage/7b87ad678dc34a92b1f1a7dea10d1f9e" alt="Codacy Coverage">
-  </a>
 </div>
 
 # Valorant Tips API
@@ -41,7 +34,7 @@ A documentação interativa segue os padrões do OpenAPI (Swagger) e pode ser ac
 - **Infra e Deploy**: Docker & Docker Compose
 - **Validação e documentação**: zod 4 + OpenAPI (Swagger UI em `/docs`, JSON em `/docs/openapi.json`)
 - **Testes**: Vitest + supertest com MongoDB real
-- **Qualidade**: ESLint 10 (flat config), Prettier, SonarQube Cloud e Codacy no CI
+- **Qualidade**: ESLint 10 (flat config, com regras sonarjs), Prettier e limite mínimo de cobertura no Vitest, tudo rodando local e no CI
 
 ## Preparando o ambiente localmente
 

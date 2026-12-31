@@ -26,7 +26,7 @@ services:
     env_file: .env.dev
     build:
       context: ./
-      dockerfile: ./database/Dockerfile.dev
+      dockerfile: ./database/dev/Dockerfile
     ports:
       - '27017:27017'
     volumes:

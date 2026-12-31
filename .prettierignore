@@ -2,4 +2,4 @@ pnpm-lock.yaml
 dist
 coverage
 node_modules
-database/mongo-init.js
+database/dev/seed-dev-only.js

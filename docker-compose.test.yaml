@@ -24,7 +24,7 @@ services:
     env_file: .env.test
     build:
       context: ./
-      dockerfile: ./database/Dockerfile.test
+      dockerfile: ./database/test/Dockerfile
     ports:
       - '27017:27017'
     volumes:

@@ -16,6 +16,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
+      // Piso medido em 2026-12-31: a cobertura não pode cair. Suba os números quando ela subir.
+      thresholds: { statements: 65, branches: 37, functions: 62, lines: 65 },
       include: ['src/**/*.ts'],
       exclude: ['src/**/*.{test,spec}.ts', 'src/**/*.docs.ts'],
     },

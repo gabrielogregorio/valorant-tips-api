@@ -18,6 +18,9 @@ Em março de 2026 várias boas práticas ficaram pela metade: Jest com Babel e t
 - **Segurança:** senha em `scrypt` (parâmetros OWASP) com verificação em tempo constante e regravação automática dos hashes PBKDF2 antigos no login; resposta única de login inválido (401); rate limit global e específico para `/auth` e `/code`; CORS configurável por `CORS_ORIGINS`; variáveis de ambiente validadas com zod no boot; consumo atômico do código de convite; rotas de escrita de agentes, mapas, tags e categorias exigem autenticação.
 - **Contrato de erro único:** toda resposta de erro é `{ error: CODIGO, message: texto }`, com status HTTP coerente (401, 403, 404, 409, 415, 422, 429, 500).
 
+- **Sem SonarQube Cloud nem Codacy:** análise estática local pelo ESLint (`eslint-plugin-sonarjs`) e limite mínimo de cobertura no Vitest.
+- **Cadeia de suprimentos:** dependências com versão exata, `minimumReleaseAge` de 3 dias no `pnpm-workspace.yaml` e actions do GitHub presas pelo SHA do commit.
+
 ## Consequências
 
 - Um único lugar para aliases, menos dependências e auditoria do pnpm zerada.

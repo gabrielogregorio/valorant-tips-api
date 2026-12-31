@@ -1,3 +1,7 @@
+// SEED DE DESENVOLVIMENTO LOCAL - nunca usar em produção.
+// Roda só no Mongo do docker-compose.dev.yaml, quando o volume é criado pela primeira vez.
+// Usuário de teste: developer / developer (hash scrypt da senha "developer").
+
 db = db.getSiblingDB('vavatips');
 
 db.users.insertMany([
@@ -6,7 +10,7 @@ db.users.insertMany([
     username: 'developer',
     name: 'developer',
     imageUrl: '/users/profile.webp',
-    password: 'scrypt$131072$8$1$tpBdCbvIfn17U4KEyazXjA==$GgTNFL+brzEG9Ddj2KWbdt1KqcLFTxD+6pdpxGanRuWOTn7mW5heSKHt7niceaTMz9/droAgZcJ0mbQpFbsNtg==', // senha de desenvolvimento: developer,
+    password: 'scrypt$131072$8$1$tpBdCbvIfn17U4KEyazXjA==$GgTNFL+brzEG9Ddj2KWbdt1KqcLFTxD+6pdpxGanRuWOTn7mW5heSKHt7niceaTMz9/droAgZcJ0mbQpFbsNtg==',,
     createdAt: new Date('2021-11-28T16:29:55.475Z'),
     updatedAt: new Date('2021-11-28T16:29:55.475Z'),
     __v: 0,

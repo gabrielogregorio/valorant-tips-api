@@ -1,5 +1,0 @@
-FROM mongo:8.2
-
-COPY ./database/mongo-init.js /docker-entrypoint-initdb.d/
-
-CMD ["mongod"]
