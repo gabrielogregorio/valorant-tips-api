@@ -76,6 +76,7 @@ export default tseslint.config(
       '@typescript-eslint/naming-convention': namingConvention,
       'import-x/no-extraneous-dependencies': 'error',
       'import-x/no-cycle': 'error',
+      'import-x/no-duplicates': ['error', { 'prefer-inline': true }],
       'sonarjs/todo-tag': 'off',
       'sonarjs/no-hardcoded-passwords': 'off',
       'sonarjs/no-hardcoded-secrets': 'off',
