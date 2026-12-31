@@ -1,3 +1,5 @@
+name: valorant-tips-api-test
+
 services:
   vavatips-api-test:
     container_name: vavatips-api-test
@@ -12,8 +14,10 @@ services:
       dockerfile: ./Dockerfile.test
     volumes:
       - ./:/usr/src/app/
+      - /usr/src/app/node_modules
     depends_on:
-      - vavatips-db-test
+      vavatips-db-test:
+        condition: service_healthy
     networks:
       - test
 
@@ -22,11 +26,14 @@ services:
     env_file: .env.test
     build:
       context: ./
-      dockerfile: ./database/Dockerfile.test
-    ports:
-      - '27017:27017'
+      dockerfile: ./database/test/Dockerfile
     volumes:
       - mongo_data_test:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - test
 

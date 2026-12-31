@@ -1,3 +1,5 @@
+name: valorant-tips-api
+
 services:
   vavatips-api:
     container_name: vavatips-api
@@ -14,22 +16,28 @@ services:
       - '3333:3333'
     volumes:
       - ./:/usr/src/app/
+      - /usr/src/app/node_modules
     depends_on:
-      - vavatips-api-mongodb
+      vavatips-api-mongodb:
+        condition: service_healthy
     networks:
       - main
 
   vavatips-api-mongodb:
     container_name: vavatips-api-mongodb
     env_file: .env.dev
-    image: mongo:latest
     build:
       context: ./
-      dockerfile: ./database/Dockerfile.dev
+      dockerfile: ./database/dev/Dockerfile
     ports:
       - '27017:27017'
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - main
 

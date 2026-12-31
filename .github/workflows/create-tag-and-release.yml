@@ -5,27 +5,28 @@ on:
     types: [closed]
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   create-release:
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
 
       - name: set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20.x
+          node-version: 24
 
       - name: set config tag and release
+        # Título e corpo do PR não entram no shell: interpolá-los aqui permitia injeção de comando.
         run: |
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
-
-          PR_TITLE="${{ github.event.pull_request.title }}"
-          PR_BODY="${{ github.event.pull_request.body }}"
 
           TAG_NAME="v${PACKAGE_VERSION}"
           echo "TAG_NAME=$TAG_NAME" >> $GITHUB_ENV
@@ -34,7 +35,7 @@ jobs:
           echo "RELEASE_NAME=$RELEASE_NAME" >> $GITHUB_ENV
 
       - name: create tag and release
-        uses: gabrielogregorio/create-tag-and-release@v2.0.0
+        uses: gabrielogregorio/create-tag-and-release@627ae1fe468a45c8b21158659eedcd725ad307d1 # v2.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

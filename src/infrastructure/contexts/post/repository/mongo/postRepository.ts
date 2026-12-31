@@ -1,13 +1,12 @@
-/* eslint-disable max-params */
 /* eslint-disable @typescript-eslint/naming-convention */
 import { AppError } from '@/application/errors/AppError';
-import { PostEntity } from '@/domain/contexts/contexts/post/entity/post';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
+import { PostEntity } from '@/domain/contexts/post/entity/post';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
 import { Post } from './Post';
 
 type InputBuildPostEntity = {
@@ -113,7 +112,7 @@ export class PostRepository implements PostRepositoryInterface {
   };
 
   findById = async (id: string): Promise<PostEntity | null> => {
-    const post = await Post.findOne({ id });
+    const post = await Post.findOne({ id, isDeleted: false });
 
     if (!post) {
       return null;
@@ -129,7 +128,7 @@ export class PostRepository implements PostRepositoryInterface {
   // findMapsInPosts = async (map: string): Promise<string[]> => Post.find({ 'tags.map': map }).distinct('tags.agent');
 
   findAll = async ({ agent, map }: { agent?: string; map?: string }): Promise<PostEntity[]> => {
-    const filter: Record<string, string> = {};
+    const filter: Record<string, string | boolean> = { isDeleted: false };
 
     if (agent) {
       filter.agentIds = agent;

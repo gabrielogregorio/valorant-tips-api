@@ -1,4 +1,4 @@
-import { RepositoryInterface } from '@/domain/contexts/common/repository/customRepository.interface';
+import { RepositoryInterface } from '@/domain/common/repository/customRepository.interface';
 import { MapsEntity } from '../entity';
 
 export interface MapsRepositoryInterface extends RepositoryInterface<MapsEntity> {

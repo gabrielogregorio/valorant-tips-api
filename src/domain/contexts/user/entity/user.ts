@@ -1,7 +1,7 @@
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { UserEntityInterface } from '@/domain/contexts/contexts/user/entity/types';
-import { UserValidatorFactory } from '@/domain/contexts/contexts/user/factory/user.validator';
+import { Entity } from '@/domain/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { UserEntityInterface } from '@/domain/contexts/user/entity/types';
+import { UserValidatorFactory } from '@/domain/contexts/user/factory/user.validator';
 
 type UserEntityDto = {
   id: UniqueId;

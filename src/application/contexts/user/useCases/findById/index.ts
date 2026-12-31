@@ -1,5 +1,4 @@
-/* eslint-disable max-classes-per-file */
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
 import { FindUserByIdUseCaseInterface, FindUserByIdOutputDtoInterface } from './FindUserByIdUseCaseInterface';
 
 export class FindUserByIdUseCase implements FindUserByIdUseCaseInterface {
@@ -14,6 +13,7 @@ export class FindUserByIdUseCase implements FindUserByIdUseCaseInterface {
     return {
       imageUrl: user.imageUrl,
       username: user.username,
+      name: user.name,
     };
   };
 }

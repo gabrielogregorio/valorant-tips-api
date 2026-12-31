@@ -7,7 +7,6 @@ import { UpdateAgentUseCaseInterface } from '@/application/contexts/agents/useCa
 import { StorageServiceInterface } from '@/application/services/StorageServiceInterface';
 import { FindAvailableAgentsByMapsUseCaseInterface } from '@/application/contexts/agents/useCases/findAvailableAgentsByMaps/findAvailableAgentsByMapsUseCase';
 import { HandleUploadFileInterface } from '@/application/services/HandleUploadFileInterface';
-import { FindAvailableAgentsUseCaseInterface } from '@/application/contexts/agents/useCases/findAvailableAgents/FindAvailableAgentsUseCaseInterface';
 import { getImagePath } from '../helpers/getImagePath';
 
 export class AgentsController implements AgentsControllerInterface {
@@ -19,7 +18,6 @@ export class AgentsController implements AgentsControllerInterface {
     private _getAgentsUseCase: GetAgentsUseCaseInterface,
     private _handleUploadFile: HandleUploadFileInterface,
     private _storageService: StorageServiceInterface,
-    private _findAvailableAgentsUseCase: FindAvailableAgentsUseCaseInterface,
     private _findAvailableAgentsByMapsUseCase: FindAvailableAgentsByMapsUseCaseInterface,
   ) {}
 
@@ -34,18 +32,12 @@ export class AgentsController implements AgentsControllerInterface {
     }
 
     const map = await this._updateAgentsUseCase.execute({
-      id: req.params.id,
+      id: String(req.params.id),
       name,
       imageUrl: imageUrl ? getImagePath(imageUrl) : undefined, // pode ser undefined
     });
 
     return res.json(map);
-  };
-
-  getAgents = async (req: Request, res: Response<{ agents: string[] }>) => {
-    const agents = await this._findAvailableAgentsUseCase.execute(req.params.map);
-
-    return res.json({ agents });
   };
 
   create = async (req: Request, res: Response): Promise<Response> => {
@@ -66,7 +58,7 @@ export class AgentsController implements AgentsControllerInterface {
   };
 
   findAvailableAgentsByMaps = async (req: Request, res: Response): Promise<Response> => {
-    const agents = await this._findAvailableAgentsByMapsUseCase.execute(req.params.mapId);
+    const agents = await this._findAvailableAgentsByMapsUseCase.execute(String(req.params.mapId));
 
     return res.json(
       agents.map((agent) => ({

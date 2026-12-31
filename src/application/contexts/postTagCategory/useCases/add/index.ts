@@ -1,6 +1,6 @@
-import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/contexts/postTagCategory/repository';
-import { PostTagCategoryValueObject } from '@/domain/contexts/contexts/postTagCategory/valueObject';
-import { DomainError } from '@/domain/contexts/errors';
+import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/postTagCategory/repository';
+import { PostTagCategoryValueObject } from '@/domain/contexts/postTagCategory/valueObject';
+import { DomainError } from '@/domain/errors';
 import {
   CreatePostTagCategoryUseCaseInterface,
   CreatePostTagCategoryUseCaseOutputDtoInterface,

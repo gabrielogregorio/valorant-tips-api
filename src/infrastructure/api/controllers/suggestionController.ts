@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable sonarjs/different-types-comparison */
+
 import { Request, Response } from 'express';
-import { errorStates } from '@/infrastructure/api/errors/types';
 import { statusCode } from '@/infrastructure/api/config/statusCode';
 import { CreateSuggestionUseCaseInterface } from '@/application/contexts/suggestions/useCases/create/createSuggestionUseCase';
 import { FindAllSuggestionsUseCaseInterface } from '@/application/contexts/suggestions/useCases/findAll/FindAllSuggestionsUseCaseInterface';
@@ -10,7 +9,6 @@ import { DeleteSuggestionByIdUseCaseInterface } from '@/application/contexts/sug
 import { useValidation } from '@/infrastructure/api/middlewares/useValidation';
 import { SuggestionControllerInterface } from './SuggestionControllerInterface';
 // import { IDatabaseSuggestion, any } from '../interfaces/suggestion';
-import { ApiError } from '../errors/ApiError';
 import { schemaCreateSuggestion } from '../routes/createSuggestions.schema';
 import { schemaEditSuggestion } from '../routes/updateSuggestion.schema';
 
@@ -70,14 +68,9 @@ export class SuggestionController implements SuggestionControllerInterface {
   };
 
   delete = async (req: Request, res: Response): Promise<Response> => {
-    const suggestionId = req.params.id;
+    const suggestionId = String(req.params.id);
 
-    const result = await this._deleteSuggestionByIdUseCase.execute(suggestionId);
-    // @ts-ignore
-    if (result === null) {
-      // bug
-      throw new ApiError(errorStates.RESOURCE_NOT_EXISTS);
-    }
+    await this._deleteSuggestionByIdUseCase.execute(suggestionId);
     return res.sendStatus(statusCode.NO_CONTENT.code);
   };
 }

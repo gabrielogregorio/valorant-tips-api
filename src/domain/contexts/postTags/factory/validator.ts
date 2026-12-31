@@ -1,5 +1,5 @@
-import { ValidatorInterface } from '@/domain/contexts/common/validators';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
+import type { ValidatorInterface } from '@/domain/common/validators';
+import type { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
 import { PostTagsZodValidator } from '@/infrastructure/contexts/postTags/validator';
 
 export class PostTagsValidatorFactory {

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable sonarjs/no-redundant-type-constituents */
 import { ErrorStateItemType } from '@/infrastructure/api/errors/types';
 import { ContextType } from '@/infrastructure/api/logs/types';
 

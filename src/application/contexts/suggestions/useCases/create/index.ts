@@ -1,8 +1,8 @@
 import { AppError } from '@/application/errors/AppError';
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
-import { SuggestionEntity } from '@/domain/contexts/contexts/suggestion/entity';
-import { SuggestionEntityInterface } from '@/domain/contexts/contexts/suggestion/entity/interfaces';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
+import { SuggestionEntity } from '@/domain/contexts/suggestion/entity';
+import { SuggestionEntityInterface } from '@/domain/contexts/suggestion/entity/interfaces';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import {
   CreateSuggestionUseCaseInterface,
   CreateSuggestionInputDtoInterface,

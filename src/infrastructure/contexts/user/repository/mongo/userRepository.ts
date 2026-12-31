@@ -1,6 +1,6 @@
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
-import { UserFactory } from '@/domain/contexts/contexts/user/factory/UserFactory';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
+import { UserEntity } from '@/domain/contexts/user/entity/user';
+import { UserFactory } from '@/domain/contexts/user/factory/UserFactory';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
 import { User } from './User';
 
 export class UserRepository implements UserRepositoryInterface {

@@ -1,4 +1,4 @@
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
 import { GetMapsUseCaseInterface, GetMapsOutputDtoInterface } from './GetMapsUseCaseInterface';
 
 export class GetMapsUseCase implements GetMapsUseCaseInterface {

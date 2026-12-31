@@ -4,9 +4,8 @@ import {
   LoginUseCaseOutputDtoInterface,
 } from '@/application/contexts/auth/useCases/login/LoginUseCaseInterface';
 import { AppError } from '@/application/errors/AppError';
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { PasswordHasherInterface } from '@/domain/contexts/services/PasswordHasherInterface';
-import { JWT_SECRET } from '@/infrastructure/api/config/envs';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { PasswordHasherInterface } from '@/domain/services/PasswordHasherInterface';
 import { HandleAuthTokenInterface } from '@/application/services/HandleAuthToken';
 
 const ONE_SECOND_IN_MS = 1000;
@@ -18,6 +17,7 @@ export class LoginUseCase implements LoginUseCaseInterface {
     private _userRepository: UserRepositoryInterface,
     private _passwordHasher: PasswordHasherInterface,
     private _handleAuthToken: HandleAuthTokenInterface,
+    private _jwtSecret: string,
   ) {}
 
   private _geTimeToExpiresToken() {
@@ -33,13 +33,16 @@ export class LoginUseCase implements LoginUseCaseInterface {
 
   execute = async ({ username, password }: LoginUseCaseInputDtoInterface): Promise<LoginUseCaseOutputDtoInterface> => {
     const user = await this._userRepository.findOneByUsername(username);
-    if (!user) {
-      throw new AppError('USER_NOT_FOUND', { username });
+    const passwordIsValid = user ? await this._passwordHasher.passwordIsValid(password, user.password) : false;
+
+    // Mesma resposta para usuário inexistente e senha errada: não revela quais usuários existem.
+    if (!user || !passwordIsValid) {
+      throw new AppError('INVALID_CREDENTIALS', { username });
     }
 
-    const passwordIsValid = await this._passwordHasher.passwordIsValid(password, user.password);
-    if (!passwordIsValid) {
-      throw new AppError('INVALID_PASSWORD', { username });
+    if (this._passwordHasher.needsRehash(user.password)) {
+      user.changePassword(await this._passwordHasher.generateHashPassword(password));
+      await this._userRepository.update(user.id.getValue(), user);
     }
 
     const { durationHours, expiresAtIso } = this._geTimeToExpiresToken();
@@ -48,7 +51,7 @@ export class LoginUseCase implements LoginUseCaseInterface {
       { username: user.username, name: user.name, userId: user.id.getValue() },
       {
         expiresIn: `${durationHours}h`,
-        secret: JWT_SECRET,
+        secret: this._jwtSecret,
       },
     );
 

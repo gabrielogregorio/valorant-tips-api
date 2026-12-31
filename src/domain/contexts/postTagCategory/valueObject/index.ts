@@ -1,7 +1,7 @@
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { ValueObject } from '@/domain/contexts/common/valueObject/valueObject.abstract';
-import { PostTagCategoryValidatorFactory } from '@/domain/contexts/contexts/postTagCategory/factory/validator';
-import { PostTagCategoryValueObjectInterface } from '@/domain/contexts/contexts/postTagCategory/valueObject/types';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { ValueObject } from '@/domain/common/valueObject/valueObject.abstract';
+import { PostTagCategoryValidatorFactory } from '@/domain/contexts/postTagCategory/factory/validator';
+import { PostTagCategoryValueObjectInterface } from '@/domain/contexts/postTagCategory/valueObject/types';
 
 type PostTagCategoryValueObjectDto = {
   id: UniqueId;

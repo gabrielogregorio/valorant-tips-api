@@ -1,6 +1,6 @@
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { MapsValidatorFactory } from '@/domain/contexts/contexts/maps/factory/validator';
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { MapsValidatorFactory } from '@/domain/contexts/maps/factory/validator';
+import { Entity } from '@/domain/common/entity/entity.abstract';
 import { MapEntityInterface } from './interfaces';
 
 type MapsEntityDto = {

@@ -1,11 +1,11 @@
 /* eslint-disable max-params */
-import { UserRepositoryInterface } from '@/domain/contexts/contexts/user/repository';
-import { PostEntity } from '@/domain/contexts/contexts/post/entity/post';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { DomainError } from '@/domain/contexts/errors';
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
+import { UserRepositoryInterface } from '@/domain/contexts/user/repository';
+import { PostEntity } from '@/domain/contexts/post/entity/post';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { DomainError } from '@/domain/errors';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
 import {
   CreatePostUseCaseInterface,
   CreatePostInputDtoInterface,
@@ -31,23 +31,23 @@ export class CreatePostUseCase implements CreatePostUseCaseInterface {
     mapIds,
   }: CreatePostInputDtoInterface): Promise<CreatePostOutputDtoInterface> => {
     const authors = await this._userRepository.findByIds(authorIds);
-    if (!authors) {
-      throw new DomainError('NotFound', `user id '${authorIds}' not found to create post`, { authorIds });
+    if (authors.length !== new Set(authorIds).size) {
+      throw new DomainError('NotFound', `user '${authorIds}' not found`, { authorIds });
     }
 
     const agents = await this._agentsRepository.findByIds(agentIds);
-    if (!agents) {
-      throw new DomainError('NotFound', `agents id '${agentIds}' not found to create post`, { agentIds });
+    if (agents.length !== new Set(agentIds).size) {
+      throw new DomainError('NotFound', `agents '${agentIds}' not found`, { agentIds });
     }
 
     const maps = await this._mapsRepository.findByIds(mapIds);
-    if (!maps) {
-      throw new DomainError('NotFound', `maps id '${agentIds}' not found to create post`, { agentIds });
+    if (maps.length !== new Set(mapIds).size) {
+      throw new DomainError('NotFound', `maps '${mapIds}' not found`, { mapIds });
     }
 
     const tags = await this._postTagsRepository.findByIds(tagIds);
-    if (!tags) {
-      throw new DomainError('NotFound', `tagIds id '${tagIds}' not found to create post`, { tagIds });
+    if (tags.length !== new Set(tagIds).size) {
+      throw new DomainError('NotFound', `tags '${tagIds}' not found`, { tagIds });
     }
 
     const post = PostEntity.create({ authors, description, title });

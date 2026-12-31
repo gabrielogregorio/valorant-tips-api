@@ -1,6 +1,6 @@
-import { ValueObject } from '@/domain/contexts/common/valueObject/valueObject.abstract';
-import { ViewsValidatorFactory } from '@/domain/contexts/contexts/views/factory/validator';
-import { ViewsValueObjectInterface } from '@/domain/contexts/contexts/views/valueObject/types';
+import { ValueObject } from '@/domain/common/valueObject/valueObject.abstract';
+import { ViewsValidatorFactory } from '@/domain/contexts/views/factory/validator';
+import { ViewsValueObjectInterface } from '@/domain/contexts/views/valueObject/types';
 
 type ViewsValueObjectDto = {
   dateAccess: Date;

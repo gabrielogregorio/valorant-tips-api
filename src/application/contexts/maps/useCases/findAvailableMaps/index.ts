@@ -1,5 +1,5 @@
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
 import {
   FindAvailableMapsUseCaseInterface,
   FindAvailableMapsUseCaseOutputDtoInterface,

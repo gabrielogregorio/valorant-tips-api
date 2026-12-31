@@ -1,5 +1,5 @@
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
-import { AgentsEntity } from '@/domain/contexts/contexts/agents/entity';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
+import { AgentsEntity } from '@/domain/contexts/agents/entity';
 import { Agents } from './Agents';
 
 export class AgentsRepository implements AgentsRepositoryInterface {

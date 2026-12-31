@@ -1,4 +1,4 @@
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import {
   FindAllByMapAndAgentUseCaseInterface,
   FindByMapAndAgentInputDtoInterface,

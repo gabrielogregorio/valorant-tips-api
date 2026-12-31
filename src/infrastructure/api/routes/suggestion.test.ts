@@ -13,7 +13,7 @@ let suggestionPayload = {
 
 describe('Suggestions', () => {
   beforeAll(async () => {
-    jest.useRealTimers();
+    vi.useRealTimers();
 
     await databaseMock.e2eTestConnect();
 
@@ -58,16 +58,14 @@ describe('Suggestions', () => {
       description: '',
     });
 
-    expect(res.body).toEqual({ message: 'PAYLOAD_IS_INVALID' });
+    expect(res.body).toMatchObject({ error: 'PAYLOAD_IS_INVALID' });
     expect(res.statusCode).toEqual(400);
   });
 
   test('should return 400 when not passing parameters', async () => {
     const res = await requestMock.post('/suggestions').send();
 
-    expect(res.body).toEqual({
-      message: 'PAYLOAD_IS_INVALID',
-    });
+    expect(res.body).toMatchObject({ error: 'PAYLOAD_IS_INVALID' });
     expect(res.statusCode).toEqual(400);
   });
 
@@ -90,7 +88,7 @@ describe('Suggestions', () => {
   test('should prevents unauthorized users from see suggestions', async () => {
     const res = await requestMock.get('/suggestions');
 
-    expect(res.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(res.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(res.statusCode).toEqual(401);
   });
 
@@ -137,16 +135,14 @@ describe('Suggestions', () => {
   test('should prevent update status without token', async () => {
     const response = await requestMock.put(`/suggestions/${idCreatedSuggestion}`).send({ status: 'accepted' });
 
-    expect(response.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(response.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(response.statusCode).toEqual(401);
   });
 
   test('should prevent update status to invalid status', async () => {
     const res = await requestMock.put(`/suggestions/${idCreatedSuggestion}`).set(authorization).send({ status: 'any' });
 
-    expect(res.body).toEqual({
-      message: 'PAYLOAD_IS_INVALID',
-    });
+    expect(res.body).toMatchObject({ error: 'PAYLOAD_IS_INVALID' });
     expect(res.statusCode).toEqual(400);
   });
 
@@ -160,7 +156,7 @@ describe('Suggestions', () => {
   test('should prevent delete suggestion if not has token', async () => {
     const res = await requestMock.delete(`/suggestions/${idCreatedSuggestion}`);
 
-    expect(res.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(res.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(res.statusCode).toEqual(401);
   });
 });

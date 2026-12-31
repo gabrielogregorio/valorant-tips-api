@@ -1,4 +1,4 @@
-import { ViewsRepositoryInterface } from '@/domain/contexts/contexts/views/repository';
+import { ViewsRepositoryInterface } from '@/domain/contexts/views/repository';
 import { GetViewUseCaseInterface, GetViewsOutputDtoInterface } from './GetViewUseCaseInterface';
 
 export class GetViewUseCase implements GetViewUseCaseInterface {

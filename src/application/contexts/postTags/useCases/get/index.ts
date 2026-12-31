@@ -2,7 +2,7 @@ import {
   GetPostTagsOutputDtoInterface,
   GetPostTagsUseCaseInterface,
 } from '@/application/contexts/postTags/useCases/get/GetPostTagsUseCaseInterface';
-import { PostTagsRepositoryInterface } from '@/domain/contexts/contexts/postTags/repository';
+import { PostTagsRepositoryInterface } from '@/domain/contexts/postTags/repository';
 
 export class GetPostTagsUseCase implements GetPostTagsUseCaseInterface {
   constructor(private _postTagsRepository: PostTagsRepositoryInterface) {}

@@ -1,6 +1,6 @@
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { DomainError } from '@/domain/contexts/errors';
-import { UpdateMapUseCaseInterface, UpdateMapUseCaseOutputDtoInterface } from './UpdateMapUseCaseInterface copy';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { DomainError } from '@/domain/errors';
+import { UpdateMapUseCaseInterface, UpdateMapUseCaseOutputDtoInterface } from './UpdateMapUseCaseInterface';
 
 interface UpdateMapInputInterface {
   id: string;

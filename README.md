@@ -11,13 +11,6 @@
   <img src="https://img.shields.io/github/contributors/gabrielogregorio/vavatips-api" alt="GitHub contributors"> 
   <img src="https://img.shields.io/github/languages/count/gabrielogregorio/vavatips-api" alt="GitHub language count">
   <img src="https://img.shields.io/github/repo-size/gabrielogregorio/vavatips-api" alt="GitHub repo size">
-  <br>
-  <a href="https://www.codacy.com/gh/gabrielogregorio/valorant-tips-api/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips-api&utm_campaign=Badge_Grade">
-    <img src="https://app.codacy.com/project/badge/Grade/7b87ad678dc34a92b1f1a7dea10d1f9e" alt="Codacy Badge">
-  </a>
-  <a href="https://www.codacy.com/gh/gabrielogregorio/valorant-tips-api/dashboard?utm_source=github.com&utm_medium=referral&utm_content=gabrielogregorio/valorant-tips-api&utm_campaign=Badge_Coverage">
-    <img src="https://app.codacy.com/project/badge/Coverage/7b87ad678dc34a92b1f1a7dea10d1f9e" alt="Codacy Coverage">
-  </a>
 </div>
 
 # Valorant Tips API
@@ -28,18 +21,20 @@ Essa é a API back-end para o projeto [Valorant Tips](https://github.com/gabriel
 
 ## Documentação da API
 
-A documentação interativa segue os padrões do OpenAPI (Swagger/Scalar) e pode ser acessada visualmente através da nossa interface gerada:
+A documentação interativa segue os padrões do OpenAPI (Swagger) e pode ser acessada visualmente através da nossa interface gerada:
 
 👉 **[Acesse a Documentação da API](https://valorant-tips-api.onrender.com/docs/)**
 
 ## Tech Stack
 
-- **Linguagem**: TypeScript & Node.js 22+
-- **Framework Web**: Express.js
+- **Linguagem**: TypeScript 6 & Node.js 24
+- **Framework Web**: Express 5
 - **Banco de Dados**: MongoDB (via Mongoose)
 - **Gerenciador de Pacotes**: pnpm
 - **Infra e Deploy**: Docker & Docker Compose
-- **Documentação Automática**: Zod + OpenAPI.
+- **Validação e documentação**: zod 4 + OpenAPI (Swagger UI em `/docs`, JSON em `/docs/openapi.json`)
+- **Testes**: Vitest + supertest com MongoDB real
+- **Qualidade**: ESLint 10 (flat config, com regras sonarjs), Prettier e limite mínimo de cobertura no Vitest, tudo rodando local e no CI
 
 ## Preparando o ambiente localmente
 
@@ -56,6 +51,7 @@ Não se preocupe com arquivos `.env` manuais ou scripts complexos para o setup i
 
 1. **Subir os serviços principais:**
    Execute o container da API e do MongoDB automaticamente:
+
    ```bash
    make dev
    ```
@@ -68,14 +64,21 @@ Não se preocupe com arquivos `.env` manuais ou scripts complexos para o setup i
 
 A API ficará disponível em: **`http://localhost:3333`**
 
-*(Você pode explorar o `package.json` e o `Makefile` para encontrar mais comandos úteis).*
+O seed local cria o usuário `developer` com a senha `developer`.
+
+### Variáveis de ambiente
+
+Todas são validadas no boot (`src/infrastructure/api/config/envs.ts`); se faltar alguma obrigatória, a API não sobe. Veja `.env.example`. Em produção, `CORS_ORIGINS` recebe as origens do front separadas por vírgula, sem barra no fim.
+
+_(Você pode explorar o `package.json` e o `Makefile` para encontrar mais comandos úteis)._
 
 ## Testes
 
 Para executar toda a suíte de testes automatizados da aplicação de forma padronizada, basta rodar o comando abaixo:
 
 ```bash
-make test
+make test        # em Docker, com Mongo
+pnpm lint        # ESLint + tsc
 ```
 
 ## Arquitetura
@@ -91,6 +94,7 @@ src/
 ```
 
 **Conceitos Principais:**
+
 - **Entidades:** São objetos de domínio (ex: Usuário, Post, Agente). Elas não sabem onde estão armazenadas nem qual framework usamos, vivem completamente isoladas do mundo exterior.
 - **Repositórios:** Assinaturas e implementações da persistência da nossa camada de Domain. Eles possuem métodos centralizados e puros de interação com a Base de Dados (ex: `save`, `findAll`, `delete`).
 - **UseCases:** Atuam como orquestradores das ações. Eles implementam a lógica e regras de negócio da aplicação entrelaçando requisições dos Controllers ao Domínio.
@@ -98,12 +102,12 @@ src/
 ## Extras & Desenvolvimento
 
 ### Formas de Testar a API Manualmente
+
 Você tem duas opções preferenciais para interagir e testar recursos da API localmente:
 
-1. **Visual/Oficial (Swagger/Scalar API Reference)**:
-   Acesse a rota **`/docs`** localmente [http://localhost:3333/docs](http://localhost:3333/docs) após rodar o projeto. Essa é a forma oficial de ver contratos, schemas esperados de request/response e as validações.
+1. **Visual/Oficial (Swagger UI)**:
+   Acesse a rota **`/docs`** localmente (Swagger UI) [http://localhost:3333/docs](http://localhost:3333/docs) após rodar o projeto. Essa é a forma oficial de ver contratos, schemas esperados de request/response e as validações.
 
 2. **Extensão VSCode (REST Client)**:
    Se preferir testar as rotas nativamente no seu editor de código (sem precisar de Postman/Insomnia), utilize a extensão **REST Client** do VSCode.  
    Nós mantemos arquivos mapeados (como `src/infrastructure/api/routes/mapsRouter.http`), para que você possa enviar chamadas testáveis diretas aos endpoints do projeto nativamente.
-

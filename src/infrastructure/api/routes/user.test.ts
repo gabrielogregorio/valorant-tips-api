@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import supertest from 'supertest';
 import { createDatabaseMock, handleAuthToken } from '../../../test/utils';
 import { app } from '../app';
@@ -22,6 +21,7 @@ describe('Users', () => {
     const response = await requestMock.post('/users').send({
       code,
       username: 'lucia santos teste',
+      name: 'Nome de teste',
       password: '1234abc',
     });
     expect(response.statusCode).toEqual(200);
@@ -33,14 +33,13 @@ describe('Users', () => {
     const payload = {
       code,
       username: 'lucia santos teste',
+      name: 'Nome de teste',
       password: '1234abc',
     };
 
     const response = await requestMock.post('/users').send(payload);
 
-    expect(response.body).toEqual({
-      error: 'USERNAME_ALREADY_EXISTS',
-    });
+    expect(response.body).toMatchObject({ error: 'USERNAME_ALREADY_EXISTS' });
     expect(response.statusCode).toEqual(409);
   });
 
@@ -55,7 +54,7 @@ describe('Users', () => {
     const responseGetMe = await requestMock.get(`/users/me`).set(token);
 
     expect(responseGetMe.statusCode).toEqual(200);
-    expect(responseGetMe.body).toEqual({ username: 'lucia santos teste', image: '' });
+    expect(responseGetMe.body).toEqual({ username: 'lucia santos teste', name: 'Nome de teste', imageUrl: '' });
   });
 
   it('should update self', async () => {
@@ -71,7 +70,7 @@ describe('Users', () => {
   it('should block return without token', async () => {
     const response = await requestMock.get(`/users/me`);
 
-    expect(response.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(response.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(response.statusCode).toEqual(401);
   });
 
@@ -81,14 +80,14 @@ describe('Users', () => {
       password: 'usuarioNotExists',
     });
 
-    expect(response.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(response.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(response.statusCode).toEqual(401);
   });
 
   it('block delete without token', async () => {
     const response = await requestMock.delete(`/users`);
 
-    expect(response.body).toEqual({ message: 'TOKEN_IS_INVALID_OR_EXPIRED' });
+    expect(response.body).toMatchObject({ error: 'TOKEN_IS_INVALID_OR_EXPIRED' });
     expect(response.statusCode).toEqual(401);
   });
 

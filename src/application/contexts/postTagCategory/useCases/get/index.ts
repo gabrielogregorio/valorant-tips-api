@@ -1,4 +1,4 @@
-import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/contexts/postTagCategory/repository';
+import { PostTagCategoryRepositoryInterface } from '@/domain/contexts/postTagCategory/repository';
 import {
   GetPostTagCategoryUseCaseInterface,
   GetPostTagCategoryOutputDtoInterface,

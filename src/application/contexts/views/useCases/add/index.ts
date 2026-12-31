@@ -1,5 +1,5 @@
-import { ViewsRepositoryInterface } from '@/domain/contexts/contexts/views/repository';
-import { ViewsValueObject } from '@/domain/contexts/contexts/views/valueObject';
+import { ViewsRepositoryInterface } from '@/domain/contexts/views/repository';
+import { ViewsValueObject } from '@/domain/contexts/views/valueObject';
 import { CreateViewUseCaseInterface } from './CreateViewUseCaseInterface';
 
 export class CreateViewUseCase implements CreateViewUseCaseInterface {

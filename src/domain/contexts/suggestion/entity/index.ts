@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { SuggestionEntityInterface } from '@/domain/contexts/contexts/suggestion/entity/interfaces';
-import { SuggestionValidatorFactory } from '@/domain/contexts/contexts/suggestion/factory/suggestion.validator';
+import { Entity } from '@/domain/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import type { SuggestionEntityInterface } from '@/domain/contexts/suggestion/entity/interfaces';
+import { SuggestionValidatorFactory } from '@/domain/contexts/suggestion/factory/suggestion.validator';
 
 type SuggestionEntityDto = {
   status: any;
@@ -108,8 +108,6 @@ export class SuggestionEntity extends Entity implements SuggestionEntityInterfac
   get updatedAt() {
     return this._updatedAt;
   }
-
-  public delete() {}
 
   private _validate() {
     this._validatorTypes.validate(this);

@@ -1,6 +1,6 @@
-import { MapsRepositoryInterface } from '@/domain/contexts/contexts/maps/repository';
-import { DomainError } from '@/domain/contexts/errors';
-import { MapsEntity } from '@/domain/contexts/contexts/maps/entity';
+import { MapsRepositoryInterface } from '@/domain/contexts/maps/repository';
+import { DomainError } from '@/domain/errors';
+import { MapsEntity } from '@/domain/contexts/maps/entity';
 import { CreateMapUseCaseInterface, CreateMapUseCaseOutputDtoInterface } from './CreateMapUseCaseInterface';
 
 export class CreateMapUseCase implements CreateMapUseCaseInterface {

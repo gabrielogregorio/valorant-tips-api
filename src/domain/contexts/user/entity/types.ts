@@ -1,4 +1,4 @@
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
 
 export interface UserEntityInterface {
   get id(): UniqueId;

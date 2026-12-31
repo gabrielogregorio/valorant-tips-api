@@ -1,5 +1,5 @@
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
 import {
   FindAvailableAgentsByMapsUseCaseInterface,
   FindAvailableAgentsByMapsUseCaseOutputDtoInterface,

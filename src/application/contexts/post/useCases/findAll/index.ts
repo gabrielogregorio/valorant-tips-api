@@ -1,4 +1,4 @@
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import { FindAllPostUseCaseInterface, FindAllPostOutputDtoInterface } from './FindAllPostUseCaseInterface';
 
 export class FindAllPostUseCase implements FindAllPostUseCaseInterface {
@@ -11,16 +11,16 @@ export class FindAllPostUseCase implements FindAllPostUseCaseInterface {
       id: post.id.getValue(),
       title: post.title,
       description: post.description,
-      agents: post.agents.map((agent) => ({
-        id: agent.id.getValue(),
-        imageUrl: agent.imageUrl,
-        name: agent.name,
+      agents: post.agents.map((agentItem) => ({
+        id: agentItem.id.getValue(),
+        imageUrl: agentItem.imageUrl,
+        name: agentItem.name,
       })),
 
-      maps: post.maps.map((map) => ({
-        id: map.id.getValue(),
-        imageUrl: map.imageUrl,
-        name: map.name,
+      maps: post.maps.map((mapItem) => ({
+        id: mapItem.id.getValue(),
+        imageUrl: mapItem.imageUrl,
+        name: mapItem.name,
       })),
 
       tags: post.tags.map((tag) => ({

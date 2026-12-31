@@ -35,6 +35,16 @@ export const errorStates = {
     code: 500,
     message: 'INTERNAL_ERROR',
   },
+  UNSUPPORTED_MEDIA_TYPE: {
+    name: 'UNSUPPORTED_MEDIA_TYPE',
+    code: 415,
+    message: 'UNSUPPORTED_MEDIA_TYPE',
+  },
+  TOO_MANY_REQUESTS: {
+    name: 'TOO_MANY_REQUESTS',
+    code: 429,
+    message: 'TOO_MANY_REQUESTS',
+  },
   CONFLICT_ALREADY_EXISTS: {
     name: 'CONFLICT_ALREADY_EXISTS',
     code: 409,

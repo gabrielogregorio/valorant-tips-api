@@ -1,5 +1,5 @@
 import { AppError } from '@/application/errors/AppError';
-import { PostRepositoryInterface } from '@/domain/contexts/contexts/post/repository';
+import { PostRepositoryInterface } from '@/domain/contexts/post/repository';
 import { DeletePostUseCaseInterface } from './DeletePostUseCaseInterface';
 
 export class DeletePostUseCase implements DeletePostUseCaseInterface {
@@ -13,6 +13,6 @@ export class DeletePostUseCase implements DeletePostUseCaseInterface {
 
     post.delete();
 
-    this._postRepository.update(post);
+    await this._postRepository.update(post);
   };
 }

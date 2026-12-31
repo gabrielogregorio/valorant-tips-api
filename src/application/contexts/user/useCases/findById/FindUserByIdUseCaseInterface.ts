@@ -1,5 +1,6 @@
 export interface FindUserByIdOutputDtoInterface {
   username: string;
+  name: string;
   imageUrl: string;
 }
 

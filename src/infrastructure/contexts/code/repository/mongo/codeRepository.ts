@@ -1,5 +1,5 @@
-import { CodeEntity } from '@/domain/contexts/contexts/code/entity';
-import { CodeRepositoryInterface } from '@/domain/contexts/contexts/code/repository';
+import { CodeEntity } from '@/domain/contexts/code/entity';
+import { CodeRepositoryInterface } from '@/domain/contexts/code/repository';
 import { Code } from './Code';
 
 export class CodeRepository implements CodeRepositoryInterface {
@@ -12,11 +12,9 @@ export class CodeRepository implements CodeRepositoryInterface {
     await newCode.save();
 
     return CodeEntity.restore({
-      // @ts-ignore
-      available: newCode.available,
-      // @ts-ignore
-      code: newCode.code,
-      id: newCode.id,
+      available: Boolean(newCode.available),
+      code: String(newCode.code),
+      id: String(newCode.id),
     });
   };
 
@@ -26,8 +24,29 @@ export class CodeRepository implements CodeRepositoryInterface {
     if (!codeFound) {
       return null;
     }
-    // @ts-ignore
-    return CodeEntity.restore({ id: codeFound.id, available: codeFound.available, code: codeFound.code });
+    return CodeEntity.restore({
+      id: String(codeFound.id),
+      available: Boolean(codeFound.available),
+      code: String(codeFound.code),
+    });
+  };
+
+  consume = async (code: string): Promise<CodeEntity | null> => {
+    const result = await Code.findOneAndUpdate(
+      { code, available: true },
+      { $set: { available: false } },
+      { new: true },
+    );
+
+    if (!result) {
+      return null;
+    }
+
+    return CodeEntity.restore({
+      id: String(result.id),
+      available: Boolean(result.available),
+      code: String(result.code),
+    });
   };
 
   updateEntity = async (code: CodeEntity): Promise<CodeEntity | null> => {
@@ -38,7 +57,10 @@ export class CodeRepository implements CodeRepositoryInterface {
     if (!result) {
       return null;
     }
-    // @ts-ignore
-    return CodeEntity.restore({ id: result.id, available: result?.available, code: result.code });
+    return CodeEntity.restore({
+      id: String(result.id),
+      available: Boolean(result.available),
+      code: String(result.code),
+    });
   };
 }

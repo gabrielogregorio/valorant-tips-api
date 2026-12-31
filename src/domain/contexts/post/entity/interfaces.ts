@@ -1,9 +1,9 @@
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { AgentsEntity } from '@/domain/contexts/contexts/agents/entity';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
-import { MapsEntity } from '../../maps/entity';
-import { CreatePostStep } from './post';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import type { AgentsEntity } from '@/domain/contexts/agents/entity';
+import type { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
+import type { UserEntity } from '@/domain/contexts/user/entity/user';
+import type { MapsEntity } from '../../maps/entity';
+import type { CreatePostStep } from './post';
 
 export interface PostStepInterface {
   id: UniqueId;

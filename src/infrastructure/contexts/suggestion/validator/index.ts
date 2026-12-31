@@ -1,5 +1,5 @@
-import { ValidatorInterface } from '@/domain/contexts/common/validators';
-import { SuggestionEntity } from '@/domain/contexts/contexts/suggestion/entity';
+import type { ValidatorInterface } from '@/domain/common/validators';
+import type { SuggestionEntity } from '@/domain/contexts/suggestion/entity';
 import { ValidationError } from '@/infrastructure/contexts/validationError';
 import { z } from 'zod';
 
@@ -18,10 +18,10 @@ export class SuggestionZodValidator implements ValidatorInterface<SuggestionEnti
     }
 
     throw new ValidationError(
-      result.error.errors.map((item) => ({
-        location: item.path[0].toString(),
+      result.error.issues.map((item) => ({
+        location: String(item.path[0] ?? ''),
         message: item.message,
-        path: item.path.reduce((prev, current) => (prev ? `${prev}.${current}` : String(current)), '').toString(),
+        path: item.path.map(String).join('.'),
         type: item.code,
       })),
     );

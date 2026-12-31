@@ -1,2 +1,5 @@
-dist/
-docs.json
+pnpm-lock.yaml
+dist
+coverage
+node_modules
+database/dev/seed-dev-only.js

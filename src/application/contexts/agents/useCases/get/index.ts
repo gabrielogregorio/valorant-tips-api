@@ -1,4 +1,4 @@
-import { AgentsRepositoryInterface } from '@/domain/contexts/contexts/agents/repository';
+import { AgentsRepositoryInterface } from '@/domain/contexts/agents/repository';
 import { GetAgentsUseCaseInterface, GetAgentsOutputDtoInterface } from './GetAgentsUseCaseInterface';
 
 export class GetAgentsUseCase implements GetAgentsUseCaseInterface {

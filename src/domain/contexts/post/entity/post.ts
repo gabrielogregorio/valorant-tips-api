@@ -1,11 +1,11 @@
-import { Entity } from '@/domain/contexts/common/entity/entity.abstract';
-import { UniqueId } from '@/domain/contexts/common/utils/UniqueId';
-import { AgentsEntity } from '@/domain/contexts/contexts/agents/entity';
-import { PostEntityInterface, PostStepInterface } from '@/domain/contexts/contexts/post/entity/interfaces';
-import { PostValidatorFactory } from '@/domain/contexts/contexts/post/factory';
-import { PostTagsValueObject } from '@/domain/contexts/contexts/postTags/valueObject';
-import { UserEntity } from '@/domain/contexts/contexts/user/entity/user';
-import { DomainError } from '@/domain/contexts/errors';
+import { Entity } from '@/domain/common/entity/entity.abstract';
+import { UniqueId } from '@/domain/common/utils/UniqueId';
+import { AgentsEntity } from '@/domain/contexts/agents/entity';
+import type { PostEntityInterface, PostStepInterface } from '@/domain/contexts/post/entity/interfaces';
+import { PostValidatorFactory } from '@/domain/contexts/post/factory';
+import { PostTagsValueObject } from '@/domain/contexts/postTags/valueObject';
+import { UserEntity } from '@/domain/contexts/user/entity/user';
+import { DomainError } from '@/domain/errors';
 import { MapsEntity } from '../../maps/entity';
 
 type PostEntityDto = {

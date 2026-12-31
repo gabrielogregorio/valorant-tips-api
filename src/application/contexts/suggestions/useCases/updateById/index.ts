@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { SuggestionRepositoryInterface } from '@/domain/contexts/contexts/suggestion/repository';
+import { SuggestionRepositoryInterface } from '@/domain/contexts/suggestion/repository';
 import { AppError } from '@/application/errors/AppError';
 import {
   UpdateByIdSuggestionOutputDtoInterface,
@@ -18,16 +18,18 @@ export class UpdateSuggestionByIdUseCase implements UpdateSuggestionByIdUseCaseI
     suggestion.updateStatus(status);
 
     const suggestionUpdated = await this._suggestionRepository.update(suggestion);
+    if (!suggestionUpdated) {
+      throw new AppError('SUGGESTION_NOT_FOUND', { id, status });
+    }
 
-    // resolve prolem suggestion tipdated
     return {
-      createdAt: suggestionUpdated!.createdAt,
-      description: suggestionUpdated!.description,
-      updatedAt: suggestionUpdated!.updatedAt,
-      email: suggestionUpdated!.email,
-      id: suggestionUpdated!.id.getValue(),
-      postId: suggestionUpdated!.postId.getValue(),
-      status: suggestionUpdated!.status,
+      createdAt: suggestionUpdated.createdAt,
+      description: suggestionUpdated.description,
+      updatedAt: suggestionUpdated.updatedAt,
+      email: suggestionUpdated.email,
+      id: suggestionUpdated.id.getValue(),
+      postId: suggestionUpdated.postId.getValue(),
+      status: suggestionUpdated.status,
     };
   };
 }

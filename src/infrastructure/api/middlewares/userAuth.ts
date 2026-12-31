@@ -1,55 +1,28 @@
-/* eslint-disable sonarjs/different-types-comparison */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable sonarjs/no-ignored-exceptions */
-/* eslint-disable sonarjs/prefer-single-boolean-return */
 import { NextFunction, Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
 import { asyncLocalStorage, StoreModelType } from '@/infrastructure/api/container/globalState';
+import { AppDependencyInjector } from '@/infrastructure/api/container';
 import { JWT_SECRET } from '../config/envs';
 import { errorStates } from '../errors/types';
 import { ApiError } from '../errors/ApiError';
 
-export const isAuthenticate = (authorization: string) => {
-  try {
-    const data = jwt.verify(authorization, JWT_SECRET) as any;
+const BEARER_PREFIX = /^Bearer\s+/i;
 
-    if (data.username === undefined) {
-      return false;
-    }
-    return true;
-  } catch (error) {
-    return false;
-  }
-};
+const extractToken = (authorization: string | undefined): string =>
+  authorization?.replace(BEARER_PREFIX, '').trim() ?? '';
 
-export const userAuth = (req: Request, res: Response, next: NextFunction) => {
-  const authToken = String(req.headers.authorization);
-  if (authToken === '' || authToken === undefined) {
-    throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED);
+export const userAuth = async (req: Request, _res: Response, next: NextFunction) => {
+  const token = extractToken(req.headers.authorization);
+  if (!token) {
+    throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED, 'missing token');
   }
 
-  try {
-    const data = jwt.verify(authToken, JWT_SECRET) as any;
-
-    req.data = data;
-
-    if (data.username === undefined) {
-      throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED, 'no username');
-    }
-
-    const oldStore = asyncLocalStorage.getStore() || ({ traceId: '', userId: '' } as StoreModelType);
-    asyncLocalStorage.run(
-      {
-        ...oldStore,
-        userId: data.id,
-      },
-      next,
-    );
-  } catch (error: any) {
-    if (error.message === 'jwt expired') {
-      throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED, 'jwt expirated');
-    }
-    console.log(error);
-    throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED, 'unknow error');
+  const result = await AppDependencyInjector.handleAuthToken.verify(token, JWT_SECRET);
+  if (result.errors !== null) {
+    throw new ApiError(errorStates.TOKEN_IS_INVALID_OR_EXPIRED, result.errors);
   }
+
+  req.data = { userId: result.data.userId, file: '' };
+
+  const oldStore = asyncLocalStorage.getStore() ?? ({ traceId: '', userId: '' } satisfies StoreModelType);
+  asyncLocalStorage.run({ ...oldStore, userId: result.data.userId }, next);
 };
